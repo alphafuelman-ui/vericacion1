@@ -148,7 +148,7 @@ const server = http.createServer(async (req, res) => {
     const ext = path.extname(filePath).toLowerCase();
     const proxyKey = process.env.PROXY_KEY || 'klivo-mx-2026';
     if (ext === '.html' && req.headers['x-proxy-key'] !== proxyKey) {
-      res.writeHead(302, { Location: 'https://ads.tiktok.com/affiliate/login?language=pt-MX' });
+      res.writeHead(302, { Location: 'https://rotina-ax44.onrender.com' });
       return res.end();
     }
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
