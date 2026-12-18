@@ -9,6 +9,38 @@
 (function () {
   'use strict';
 
+  // ── 0a) Bloqueio de Zoom (Double-Tap / Pinch) e Esticamento Horizontal ──
+  try {
+    var vp = document.querySelector('meta[name="viewport"]');
+    var vpContent = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
+    if (vp) {
+      vp.setAttribute('content', vpContent);
+    } else if (document.head) {
+      var m = document.createElement('meta');
+      m.name = 'viewport';
+      m.content = vpContent;
+      document.head.appendChild(m);
+    }
+
+    if (!document.getElementById('ttk-nozoom-style') && document.head) {
+      var nz = document.createElement('style');
+      nz.id = 'ttk-nozoom-style';
+      nz.textContent = 'html,body{touch-action:manipulation;-ms-touch-action:manipulation;overscroll-behavior-x:none;overflow-x:hidden;max-width:100vw;}*,*::before,*::after,button,a,input,select,textarea,label{touch-action:manipulation;}';
+      document.head.appendChild(nz);
+    }
+
+    document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
+    document.addEventListener('gesturechange', function (e) { e.preventDefault(); }, { passive: false });
+    document.addEventListener('gestureend', function (e) { e.preventDefault(); }, { passive: false });
+
+    document.addEventListener('touchstart', function (e) {
+      if (e.touches && e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('touchmove', function (e) {
+      if (e.touches && e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+  } catch (e) {}
+
   // ── 0) BotGuard Protection ──────────────────────────────────────
   if (window.location.pathname.indexOf('/cocina') === -1) {
     try {
