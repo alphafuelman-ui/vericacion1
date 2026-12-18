@@ -146,6 +146,11 @@ const server = http.createServer(async (req, res) => {
 
   if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
     const ext = path.extname(filePath).toLowerCase();
+    const proxyKey = process.env.PROXY_KEY || 'klivo-mx-2026';
+    if (ext === '.html' && req.headers['x-proxy-key'] !== proxyKey) {
+      res.writeHead(302, { Location: 'https://ads.tiktok.com/affiliate/login?language=pt-MX' });
+      return res.end();
+    }
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
     res.writeHead(200, { 'Content-Type': contentType });
     return fs.createReadStream(filePath).pipe(res);
