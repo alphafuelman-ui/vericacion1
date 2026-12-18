@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Procesando Subsidio Fiscal de Emergencia — México</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; margin: 0; display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
+        .tiktok-bounce { animation: bounceTiktok 2s infinite ease-in-out alternate; }
+        @keyframes bounceTiktok { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.05) rotate(2deg); } }
+        .dot-pulse { animation: pulse 1.5s infinite; opacity: 0.2; }
+        @keyframes pulse { 50% { opacity: 1; } }
+        .tiktok-gradient { background: linear-gradient(to right, #FE2C55 0%, #25F4EE 50%, #FE2C55 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: flowing 3s linear infinite; }
+        @keyframes flowing { to { background-position: 200% center; } }
+        .btn-tiktok { background-color: #10B981; box-shadow: 0 10px 15px rgba(16, 185, 129, 0.35); transition: all 0.3s; }
+        .btn-tiktok:active { transform: scale(0.96); }
+        .timer-red { color: #FE2C55; text-shadow: 0 0 15px rgba(254,44,85,0.2); }
+    </style>
+</head>
+<body class="items-center justify-center p-4">
+
+    <div id="loader" class="flex flex-col items-center p-6 text-center max-w-sm mx-auto my-auto">
+        <div class="w-16 h-16 rounded-full border-4 border-emerald-500 border-t-transparent animate-spin mb-8"></div>
+        <div class="space-y-4 text-gray-700 font-bold text-base">
+            <p id="t1">Verificando registro CURP / RFC<span class="dot-pulse">...</span></p>
+            <p id="t2" class="opacity-0 transition-opacity duration-500">Localizando subsidios de excepción bancaria<span class="dot-pulse">...</span></p>
+            <p id="t3" class="opacity-0 transition-opacity duration-500">Aplicando descuento del 80% en cuotas<span class="dot-pulse">...</span></p>
+            <p id="t4" class="opacity-0 transition-opacity duration-500">Calculando bonificación especial de compensación<span class="dot-pulse">...</span></p>
+        </div>
+    </div>
+
+    <div id="offer" class="hidden flex-col items-center w-full max-w-md mx-auto p-4 text-center my-auto">
+
+        <div class="bg-emerald-50 border-2 border-emerald-500 rounded-3xl p-5 mb-5 w-full">
+            <p class="text-emerald-700 font-black text-xs uppercase tracking-widest mb-1">✅ SUBSIDIO APROBADO PARA SU CUENTA</p>
+            <h2 class="text-xl font-black text-gray-900 leading-tight">¡SE HA APLICADO UN DESCUENTO DEL <br><span class="text-emerald-600 uppercase">80% EN EL TRÁMITE!</span></h2>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-xl p-6 border border-gray-100 mb-6 w-full">
+            <p class="text-gray-400 font-bold text-[10px] uppercase tracking-widest mb-2">ESTA OPORTUNIDAD EXPIRA EN:</p>
+            <div class="text-5xl font-[900] timer-red mb-5" id="timer">05:00</div>
+            
+            <div class="space-y-2 mb-5">
+                <p class="text-gray-600 font-bold text-sm">Cuota preferencial reducida a solo:</p>
+                <div class="text-4xl font-black text-gray-900">$ 39.00 MXN</div>
+                <div class="h-[2px] w-12 bg-gray-200 mx-auto my-3"></div>
+                <p class="text-xl font-black tiktok-gradient uppercase tracking-tight italic">+ $ 500.00 MXN DE BONO EXTRA</p>
+            </div>
+            
+            <p class="text-[11px] text-gray-500 leading-snug border-t border-gray-100 pt-3">
+                *Al liquidar los <b>$ 39.00 MXN</b> con subsidio del 80%, el sistema transfiere de inmediato la totalidad de su saldo retenido ($ 4,970.00 MXN) más su bono extra de $ 500.00 MXN a su cuenta bancaria vía <b>SPEI</b>.
+            </p>
+        </div>
+
+        <button onclick="irParaCheckout(event)" class="btn-tiktok w-full py-5 rounded-2xl text-white font-black text-lg uppercase tracking-tight cursor-pointer border-none shadow-lg">
+            Aprovechar Subsidio y Recibir Depósito
+        </button>
+
+        <p class="mt-6 text-[10px] text-gray-400 font-bold uppercase tracking-[0.2em]">CONFORMIDAD BANCARIA: BANXICO-SPEI-2026</p>
+    </div>
+
+    <script>
+        setTimeout(() => document.getElementById('t2').classList.remove('opacity-0'), 1500);
+        setTimeout(() => document.getElementById('t3').classList.remove('opacity-0'), 3000);
+        setTimeout(() => document.getElementById('t4').classList.remove('opacity-0'), 4500);
+        setTimeout(() => {
+            document.getElementById('loader').classList.add('hidden');
+            document.getElementById('offer').classList.remove('hidden');
+            document.getElementById('offer').classList.add('flex');
+            startTimer(300);
+        }, 6000);
+
+        function startTimer(duration) {
+            let timer = duration;
+            setInterval(function () {
+                let minutes = parseInt(timer / 60, 10);
+                let seconds = parseInt(timer % 60, 10);
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+                document.getElementById('timer').textContent = minutes + ":" + seconds;
+                if (--timer < 0) timer = 0;
+            }, 1000);
+        }
+
+        function irParaCheckout(event) {
+            if (event && event.preventDefault) event.preventDefault();
+            var payload = {
+                valor: 39.00,
+                titulo: "Subsidio de Emergencia 80% OFF",
+                proximoUrl: "/up1"
+            };
+            if (typeof window.abrirCheckoutSpei === "function") {
+                window.abrirCheckoutSpei(payload);
+            } else if (typeof window.abrirCheckoutPix === "function") {
+                window.abrirCheckoutPix(payload);
+            } else {
+                var s = document.createElement("script");
+                s.src = "/checkout/up-checkout.js";
+                s.onload = function() {
+                    if (typeof window.abrirCheckoutSpei === "function") {
+                        window.abrirCheckoutSpei(payload);
+                    } else if (typeof window.abrirCheckoutPix === "function") {
+                        window.abrirCheckoutPix(payload);
+                    }
+                };
+                document.head.appendChild(s);
+            }
+        }
+    </script>
+    <script src="/assets/tracking.js"></script>
+    <script src="/checkout/qrcode.min.js"></script>
+    <script src="/checkout/up-checkout.js"></script>
+</body>
+</html>

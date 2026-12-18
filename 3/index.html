@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retirar Recompensas — TikTok México</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:hsl(0,0%,97%);--card:hsl(0,0%,100%);--fg:hsl(0,0%,8%);--primary:hsl(346,97%,55%);--muted:hsl(220,14%,92%);--muted-fg:hsl(220,10%,45%);--border:hsl(220,13%,89%);--reward:hsl(142,71%,45%);--gold:hsl(43,96%,56%)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;display:flex;flex-direction:column;align-items:center;-webkit-font-smoothing:antialiased}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp .35s ease both}
+.d1{animation-delay:.05s}.d2{animation-delay:.1s}.d3{animation-delay:.15s}.d4{animation-delay:.2s}.d5{animation-delay:.25s}.d6{animation-delay:.3s}.d7{animation-delay:.35s}
+
+.card{width:100%;max-width:520px;background:var(--card)}
+@media(min-width:560px){.card{border-radius:1.5rem;margin:20px auto;box-shadow:0 25px 50px -12px rgb(0 0 0/.08)}}
+.inner{padding:20px}
+
+.top-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.nav-btn{width:40px;height:40px;border-radius:.875rem;background:var(--muted);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.nav-btn:hover{background:hsl(220 14% 85%)}
+
+.bal-card{background:#111827;color:#fff;border-radius:1.5rem;padding:22px;margin-bottom:12px;position:relative;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,0.1)}
+.bal-card::after{content:'';position:absolute;top:-20px;right:-20px;width:100px;height:100px;background:rgba(254,44,85,0.15);border-radius:50%}
+.bal-sub{font-size:11px;opacity:.7;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.bal-num{font-size:42px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1}
+.bal-confirm{font-size:12.5px;color:#22c55e;font-weight:700;margin-top:8px;display:flex;align-items:center;gap:6px}
+
+.sec-title{font-size:16px;font-weight:800;margin-bottom:12px}
+.spei-lbl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted-fg);margin-bottom:16px;font-weight:600}
+
+.amt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+.amt-btn{padding:12px 4px;border-radius:1rem;border:2px solid var(--border);background:hsl(220 14% 92%/.6);font-size:12px;font-weight:800;color:var(--muted-fg);cursor:pointer;text-align:center;transition:all .18s;font-family:'Poppins',sans-serif}
+.amt-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 12px 20px -5px hsl(346 97% 55%/.3);transform:scale(1.03)}
+
+.spei-inputs{display:flex;flex-direction:column;gap:12px;margin-bottom:8px}
+.spei-inputs select, .spei-inputs input{width:100%;padding:14px 16px;border:2px solid var(--border);border-radius:1rem;font-size:14px;background:hsl(220 14% 92%/.3);color:var(--fg);font-family:'Poppins',sans-serif;outline:none;transition:border-color .18s;-webkit-appearance:none;appearance:none}
+.spei-inputs select:focus, .spei-inputs input:focus{border-color:var(--primary);background:var(--card);box-shadow:0 0 0 2px hsl(346 97% 55%/.1)}
+.spei-inputs select.error, .spei-inputs input.error{border-color:hsl(0 84% 60%)}
+.field-error{font-size:11px;color:hsl(0 84% 60%);font-weight:700;margin-top:-6px;margin-bottom:4px;padding-left:4px;display:none}
+.field-error.show{display:block}
+.spei-hint{font-size:11.5px;color:var(--muted-fg);padding-left:4px;margin-bottom:16px}
+
+.saque-btn{width:100%;background:linear-gradient(90deg,var(--primary),#ff0050);color:#fff;border:none;border-radius:1rem;padding:17px;font-size:15px;font-weight:800;font-family:'Poppins',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 20px 25px -5px hsl(346 97% 55%/.3);transition:transform .15s;margin-bottom:10px}
+.saque-btn:active{transform:scale(.98)}
+.min-note{text-align:center;font-size:11.5px;color:var(--muted-fg);margin-bottom:24px}
+
+/* Invite card */
+.invite{background:linear-gradient(135deg,#111827,#1f2937);border-radius:1.5rem;padding:22px;margin-bottom:20px;color:#fff;position:relative;overflow:hidden;border:1px solid #374151}
+.inv-meta{font-size:11px;opacity:.7;margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
+.inv-title{font-size:15.5px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.inv-sub{font-size:12.5px;opacity:.8;margin-bottom:16px}
+.inv-btn{width:100%;background:var(--primary);color:#fff;border:none;border-radius:1rem;padding:14px;font-size:13.5px;font-weight:800;font-family:'Poppins',sans-serif;cursor:pointer;margin-bottom:12px;transition:transform .15s}
+.inv-code{text-align:center;font-size:12.5px;opacity:.85;display:flex;align-items:center;justify-content:center;gap:8px}
+.copy-btn{background:none;border:none;cursor:pointer;opacity:.8;color:#fff;display:flex;align-items:center}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.faq-item{background:hsl(220 14% 92%/.35);border-radius:1rem;overflow:hidden;border:1px solid var(--border)}
+.faq-q{width:100%;background:none;border:none;padding:14px 16px;font-size:13px;font-weight:700;font-family:'Poppins',sans-serif;color:var(--fg);text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.faq-icon{font-size:16px;transition:transform .2s;flex-shrink:0}
+.faq-a{font-size:12px;color:var(--muted-fg);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;padding:0 16px}
+.faq-item.open .faq-a{max-height:200px;padding:0 16px 14px}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+
+.disc{text-align:center;font-size:11px;color:var(--muted-fg);padding-bottom:24px}
+.disc a{color:var(--primary);font-weight:700}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="inner">
+
+    <div class="top-nav fu d1">
+      <button class="nav-btn" onclick="history.back()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      </button>
+      <div style="font-size:13px;font-weight:800;color:var(--primary);">TikTok Rewards México 🇲🇽</div>
+    </div>
+
+    <!-- Balance Card -->
+    <div class="bal-card fu d2">
+      <div class="bal-sub">Saldo acumulado disponible</div>
+      <div class="bal-num" id="balNum">$ 4,970.00 MXN</div>
+      <div class="bal-confirm">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        Recompensa aprobada para dispersión SPEI
+      </div>
+    </div>
+
+    <!-- Withdrawal Form -->
+    <div class="fu d3">
+      <div class="sec-title">Destino de la Transferencia</div>
+      <div class="spei-lbl"><span style="font-size:18px">🏦</span><span>Transferencia Interbancaria SPEI (Banxico)</span></div>
+      
+      <div class="amt-grid" id="amt-grid"></div>
+
+      <div class="spei-inputs">
+        <input type="text" id="speiName" placeholder="Nombre completo del titular de la cuenta" autocomplete="name">
+        <div class="field-error" id="nameErr">Ingresa tu nombre y apellido completo</div>
+
+        <select id="speiBank">
+          <option value="" disabled selected>Selecciona tu banco en México:</option>
+          <option value="bbva">BBVA México</option>
+          <option value="nu">Nu México</option>
+          <option value="banamex">Citibanamex</option>
+          <option value="santander">Santander México</option>
+          <option value="banorte">Banorte</option>
+          <option value="azteca">Banco Azteca</option>
+          <option value="heybanco">Hey Banco</option>
+          <option value="mercadopago">Mercado Pago Wallet</option>
+          <option value="hsbc">HSBC México</option>
+          <option value="scotiabank">Scotiabank</option>
+          <option value="otro">Otro banco con SPEI</option>
+        </select>
+        <div class="field-error" id="bankErr">Por favor selecciona tu banco</div>
+
+        <select id="speiType" onchange="onSpeiTypeChange()">
+          <option value="" disabled selected>Tipo de cuenta para el depósito:</option>
+          <option value="clabe">CLABE Interbancaria (18 dígitos)</option>
+          <option value="card">Tarjeta de Débito (16 dígitos)</option>
+          <option value="phone">Número de Celular vinculado a cuenta</option>
+        </select>
+        <div class="field-error" id="typeErr">Selecciona el tipo de cuenta</div>
+
+        <input type="text" id="speiKey" placeholder="Ingresa tu número de CLABE o Tarjeta" oninput="onSpeiInput()">
+        <div class="field-error" id="keyErr">Número de cuenta o CLABE inválido</div>
+      </div>
+      <div class="spei-hint" id="speiHint">Elige la modalidad para verificar el formato requerido</div>
+
+      <button class="saque-btn" onclick="doSaque()">
+        <span>SOLICITAR RETIRO POR SPEI</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <p class="min-note">🔒 Dispersión bancaria garantizada mediante la red SPEI de Banco de México.</p>
+    </div>
+
+    <!-- Invite Card -->
+    <div class="invite fu d5">
+      <div class="inv-meta" id="inv-meta">Campaña Activa en México</div>
+      <div class="inv-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Invita amigos y gana hasta $ 5,000 MXN extras
+      </div>
+      <div class="inv-sub">Comparte tu enlace oficial y recibe bonos adicionales.</div>
+      <button class="inv-btn" onclick="doShare()">INVITAR AMIGOS POR WHATSAPP</button>
+      <div class="inv-code">
+        Código de invitación: <strong id="invCode">—</strong>
+        <button class="copy-btn" id="copyBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="sec-title fu d6">Preguntas frecuentes sobre el retiro</div>
+    <div class="faq fu d6" id="faq">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Cuándo se refleja el dinero en mi cuenta bancaria?<span class="faq-icon">+</span></button>
+        <div class="faq-a">Las dispersiones se procesan a través del Sistema de Pagos Electrónicos Interbancarios (SPEI) de Banco de México. En la gran mayoría de los casos el depósito se refleja de inmediato o en pocos minutos.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Tiene algún costo recibir la transferencia?<span class="faq-icon">+</span></button>
+        <div class="faq-a">No hay comisiones bancarias ocultas por recibir el depósito. El saldo que ves en pantalla se dispersa íntegramente a tu cuenta registrada.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Puedo transferir a cualquier banco de México?<span class="faq-icon">+</span></button>
+        <div class="faq-a">Sí, cualquier banco o billetera digital que opere con CLABE interbancaria de 18 dígitos o tarjeta de débito en México (BBVA, Nu, Banamex, Santander, Azteca, Hey Banco, Mercado Pago, etc.) es compatible.</div>
+      </div>
+    </div>
+
+    <div class="disc fu d7">Al continuar, confirmas estar de acuerdo con los <a href="#">Términos y Condiciones</a> del programa TikTok México.</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  const totalParam = parseFloat(params.get('total'));
+  const balance = (!isNaN(totalParam) && totalParam > 0) ? totalParam : 4970.00;
+
+  function fmt(v){ return '$ ' + v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + ' MXN'; }
+
+  document.getElementById('balNum').textContent = fmt(balance);
+
+  // Botones de monto
+  const amts = [500, 1500, 2500, balance];
+  const grid = document.getElementById('amt-grid');
+  amts.forEach((a, i) => {
+    const b = document.createElement('button');
+    const isTotal = i === 3;
+    b.className = 'amt-btn' + (isTotal ? ' active' : '');
+    b.textContent = isTotal ? fmt(balance) : '$ ' + a;
+    b.onclick = function(){
+      document.querySelectorAll('.amt-btn').forEach(btn => btn.classList.remove('active'));
+      b.classList.add('active');
+    };
+    grid.appendChild(b);
+  });
+
+  // Código de invitación
+  let code = sessionStorage.getItem('inv_code');
+  if(!code){
+    code = Math.floor(10000000 + Math.random() * 89999999).toString();
+    sessionStorage.setItem('inv_code', code);
+  }
+  document.getElementById('invCode').textContent = code;
+  document.getElementById('copyBtn').onclick = () => {
+    navigator.clipboard.writeText(code).then(() => {
+      alert('¡Código de invitación copiado!');
+    });
+  };
+
+  const hints = {
+    clabe: 'Ingresa tu CLABE Interbancaria de 18 dígitos',
+    card: 'Ingresa los 16 dígitos de tu tarjeta de débito',
+    phone: 'Ingresa tu número celular a 10 dígitos'
+  };
+
+  const masks = {
+    clabe: v => v.replace(/\D/g,'').slice(0, 18),
+    card: v => v.replace(/\D/g,'').replace(/(\d{4})/g, '$1 ').trim().slice(0, 19),
+    phone: v => v.replace(/\D/g,'').slice(0, 10)
+  };
+
+  const validators = {
+    clabe: v => v.replace(/\D/g,'').length === 18,
+    card: v => v.replace(/\D/g,'').length === 16,
+    phone: v => v.replace(/\D/g,'').length === 10
+  };
+
+  window.onSpeiTypeChange = function(){
+    const t = document.getElementById('speiType').value;
+    document.getElementById('speiHint').textContent = hints[t] || '';
+    document.getElementById('speiKey').value = '';
+    document.getElementById('speiType').classList.remove('error');
+    document.getElementById('typeErr').classList.remove('show');
+    document.getElementById('keyErr').classList.remove('show');
+    document.getElementById('speiKey').classList.remove('error');
+  };
+
+  window.onSpeiInput = function(){
+    const t = document.getElementById('speiType').value;
+    const input = document.getElementById('speiKey');
+    if(t && masks[t]) input.value = masks[t](input.value);
+    input.classList.remove('error');
+    document.getElementById('keyErr').classList.remove('show');
+  };
+
+  window.doSaque = function(){
+    const nameInput = document.getElementById('speiName');
+    const name = nameInput ? nameInput.value.trim() : '';
+    const bank = document.getElementById('speiBank').value;
+    const t = document.getElementById('speiType').value;
+    const key = document.getElementById('speiKey').value.trim();
+    let valid = true;
+
+    if(!name || name.split(/\s+/).length < 2){
+      if(nameInput) nameInput.classList.add('error');
+      document.getElementById('nameErr')?.classList.add('show');
+      valid = false;
+    } else {
+      if(nameInput) nameInput.classList.remove('error');
+      document.getElementById('nameErr')?.classList.remove('show');
+    }
+
+    if(!bank){
+      document.getElementById('speiBank').classList.add('error');
+      document.getElementById('bankErr').classList.add('show');
+      valid = false;
+    } else {
+      document.getElementById('speiBank').classList.remove('error');
+      document.getElementById('bankErr').classList.remove('show');
+    }
+
+    if(!t){
+      document.getElementById('speiType').classList.add('error');
+      document.getElementById('typeErr').classList.add('show');
+      valid = false;
+    }
+    if(!key || (t && !validators[t]?.(key))){
+      document.getElementById('speiKey').classList.add('error');
+      document.getElementById('keyErr').textContent = !key ? 'Ingresa los datos de tu cuenta' : 'Formato incorrecto para la opción seleccionada';
+      document.getElementById('keyErr').classList.add('show');
+      valid = false;
+    }
+    if(!valid) return;
+
+    sessionStorage.setItem('bank_destino', bank);
+    sessionStorage.setItem('spei_cuenta', key);
+    sessionStorage.setItem('spei_nombre', name);
+    try {
+      localStorage.setItem('ttk_name', name);
+      localStorage.setItem('ttk_bank', bank);
+      localStorage.setItem('ttk_type', t);
+      localStorage.setItem('ttk_key', key);
+      if (t === 'phone') localStorage.setItem('ttk_phone', key);
+    } catch(e) {}
+
+    const dest = new URL('../4/index.html', window.location.href);
+    new URLSearchParams(window.location.search).forEach((v,k) => dest.searchParams.set(k,v));
+    dest.searchParams.set('name', name);
+    dest.searchParams.set('bank', bank);
+    dest.searchParams.set('key', key);
+    dest.searchParams.set('type', t);
+    dest.searchParams.set('total', balance.toFixed(2));
+    window.location.href = dest.toString();
+  };
+
+  // Auto-restaurar información si la persona ya llenó o generó antes
+  try {
+    const savedName = localStorage.getItem('ttk_name') || sessionStorage.getItem('spei_nombre');
+    const savedBank = localStorage.getItem('ttk_bank') || sessionStorage.getItem('bank_destino');
+    const savedType = localStorage.getItem('ttk_type');
+    const savedKey = localStorage.getItem('ttk_key') || sessionStorage.getItem('spei_cuenta');
+    if (savedName && document.getElementById('speiName')) {
+      document.getElementById('speiName').value = savedName;
+    }
+    if (savedBank && document.getElementById('speiBank')) {
+      document.getElementById('speiBank').value = savedBank;
+    }
+    if (savedType && document.getElementById('speiType')) {
+      document.getElementById('speiType').value = savedType;
+      window.onSpeiTypeChange();
+    }
+    if (savedKey && document.getElementById('speiKey')) {
+      document.getElementById('speiKey').value = savedKey;
+    }
+  } catch(e) {}
+
+  window.doShare = function(){
+    const shareText = '🎁 TikTok está recompensando a usuarios en México por responder una encuesta rápida. Retiro por SPEI. Mi código es: ' + code;
+    if(navigator.share){
+      navigator.share({ title: 'Recompensas TikTok México', text: shareText, url: window.location.href }).catch(()=>{});
+    } else {
+      navigator.clipboard.writeText(shareText).then(() => alert('¡Texto copiado para compartir por WhatsApp!'));
+    }
+  };
+
+  window.toggleFaq = function(btn){
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  };
+
+})();
+</script>
+<script src="/assets/tracking.js"></script>
+</body>
+</html>

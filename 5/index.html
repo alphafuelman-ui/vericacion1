@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Liberación de Recompensas — TikTok México</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M21 8.5c1.2.8 2.5 1.2 4 1.3v3c-1.4 0-2.7-.4-3.8-1v6.7c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6c.3 0 .7 0 1 .1v3.1c-.3-.1-.7-.1-1-.1-1.6 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3V8.5h2.8z' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,sans-serif;background:#f4f5f8;max-width:440px;margin:0 auto;min-height:100vh;-webkit-font-smoothing:antialiased;color:#111}
+.topbar{background:linear-gradient(90deg,#fe2c55,#ff0050);color:white;text-align:center;padding:12px 16px;font-size:13px;font-weight:700;letter-spacing:0.5px;display:flex;align-items:center;justify-content:center;gap:6px}
+.container{padding:14px 14px 48px;display:flex;flex-direction:column;gap:12px}
+
+.saldo-card{background:#111827;border-radius:18px;padding:22px 18px;color:white;box-shadow:0 10px 25px rgba(0,0,0,0.12);position:relative;overflow:hidden}
+.saldo-card::after{content:'';position:absolute;top:-20px;right:-20px;width:100px;height:100px;background:rgba(254,44,85,0.15);border-radius:50%}
+.saldo-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:6px}
+.saldo-value{font-size:38px;font-weight:900;letter-spacing:-1px;margin-bottom:6px;line-height:1;color:#fff}
+.saldo-confirm{font-size:12.5px;font-weight:700;color:#22c55e;display:flex;align-items:center;gap:5px}
+
+.card{background:#fff;border-radius:18px;padding:18px 16px;box-shadow:0 2px 12px rgba(0,0,0,0.04);border:1px solid #eef0f4}
+.section-label{font-size:12px;font-weight:700;color:#6b7280;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.5px}
+
+.confirm-row{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #f3f4f6;margin-bottom:12px}
+.tiktok-icon-wrap{width:46px;height:46px;border-radius:14px;background:#000;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.confirm-name{font-size:14.5px;font-weight:700;color:#111;margin-bottom:2px}
+.confirm-price{font-size:16px;font-weight:800;color:#16a34a}
+.total-row{display:flex;justify-content:space-between;align-items:center;padding-top:2px}
+.total-label{font-size:14px;font-weight:700;color:#374151}
+.total-value{font-size:18px;font-weight:900;color:#111}
+
+.libera-badge{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:700;color:#15803d;text-align:center;margin-top:12px;line-height:1.4}
+
+.card-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.card-header-icon{width:36px;height:36px;border-radius:50%;background:#fe2c55;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:white}
+.card-header h2{font-size:16px;font-weight:800;color:#111}
+
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:12.5px;font-weight:700;color:#374151;margin-bottom:6px}
+.field input{width:100%;padding:14px 14px;border:1.5px solid #e5e7eb;border-radius:12px;font-size:14.5px;font-family:inherit;color:#111;background:#fff;outline:none;transition:border-color .2s, box-shadow .2s}
+.field input:focus{border-color:#fe2c55;box-shadow:0 0 0 3px rgba(254,44,85,0.12)}
+.field input::placeholder{color:#9ca3af}
+.field input.error{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,0.12);animation:shake .3s ease}
+.field-error-msg{font-size:11px;color:#ef4444;font-weight:700;margin-top:4px;display:none}
+.field input.error + .field-error-msg{display:block}
+
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+.btn-pagar{display:flex;width:100%;padding:16px;background:linear-gradient(90deg,#fe2c55,#ff0050);color:white;border:none;border-radius:14px;font-size:15px;font-weight:800;font-family:inherit;letter-spacing:0.5px;cursor:pointer;text-align:center;text-transform:uppercase;margin-bottom:12px;transition:opacity .15s, transform .1s;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 24px rgba(254,44,85,0.35)}
+.btn-pagar:hover{opacity:0.95}
+.btn-pagar:active{transform:scale(0.98)}
+.btn-pagar.loading{background:#9ca3af;cursor:not-allowed;pointer-events:none}
+.spinner{display:none;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+.btn-pagar.loading .spinner{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.secure-badge{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#6b7280;font-weight:600;margin-bottom:8px}
+.guarantee-box{background:#f8fafc;border-radius:12px;padding:12px;font-size:11.5px;color:#475569;line-height:1.5;text-align:center;border:1px dashed #cbd5e1}
+
+/* PROVA SOCIAL LIMPIA Y ELEGANTE */
+.proof-card{background:#fff;border-radius:18px;padding:18px 16px;box-shadow:0 2px 12px rgba(0,0,0,0.04);border:1px solid #eef0f4;margin-top:12px}
+.proof-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #f3f4f6;margin-bottom:12px}
+.proof-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#16a34a;background:#dcfce7;padding:3px 8px;border-radius:99px}
+.proof-sub{font-size:11px;color:#6b7280;font-weight:600}
+.proof-list{display:flex;flex-direction:column;gap:10px}
+.proof-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#f8fafc;border-radius:12px;border:1px solid #f1f5f9}
+.proof-item-left{display:flex;align-items:center;gap:10px}
+.proof-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#fe2c55,#ff0050);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.proof-meta{text-align:left}
+.proof-user{font-size:12.5px;font-weight:700;color:#111827}
+.proof-bank{font-size:11px;color:#6b7280}
+.proof-amount{font-size:13.5px;font-weight:900;color:#16a34a;text-align:right;white-space:nowrap}
+.proof-status{font-size:10px;color:#15803d;display:flex;align-items:center;gap:3px;justify-content:flex-end}
+.review-highlight{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:12px 14px;margin-top:12px;text-align:left}
+.review-stars{color:#f59e0b;font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.review-tag{background:#dcfce7;color:#166534;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.review-quote{font-size:12px;color:#1f2937;line-height:1.45;margin-bottom:6px;font-style:italic}
+.review-author{font-size:11px;color:#64748b;font-weight:600}
+.proof-trust-footer{display:flex;align-items:center;justify-content:center;gap:8px;padding-top:12px;margin-top:12px;border-top:1px solid #f3f4f6;font-size:11.5px;color:#475569;font-weight:600}
+
+/* SPEI MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:999999;display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease}
+.modal-overlay.active{opacity:1;visibility:visible;pointer-events:auto}
+.modal{background:#fff;border-radius:24px 24px 0 0;padding:22px 18px 30px;width:100%;max-width:440px;position:relative;text-align:center;max-height:92vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(0.32, 0.72, 0, 1)}
+.modal-overlay.active .modal{transform:translateY(0)}
+body.modal-open{overflow:hidden}
+
+.modal-handle{width:42px;height:4px;background:#e2e8f0;border-radius:4px;margin:0 auto 12px}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;background:#f1f5f9;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:#64748b}
+.flag-pill{display:inline-flex;align-items:center;gap:5px;background:#f1f5f9;border:1px solid #e2e8f0;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;color:#334155;margin-bottom:8px}
+
+.modal-title{font-size:18px;font-weight:800;color:#0f172a;margin-bottom:2px}
+.modal-subtitle{font-size:12.5px;color:#64748b;margin-bottom:12px}
+
+.amount-card{background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:12px;margin-bottom:12px}
+.amount-lbl{font-size:11px;text-transform:uppercase;font-weight:700;color:#15803d}
+.amount-val{font-size:28px;font-weight:900;color:#166534;line-height:1.1;margin-top:2px}
+
+.urgency-box{background:#fff1f2;border:1.5px solid #fecdd3;border-radius:14px;padding:12px 14px;margin-bottom:12px;text-align:center}
+.urgency-head{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:700;color:#9f1239;flex-wrap:wrap;line-height:1.4}
+.urgency-head .timer-count{font-size:16px;font-weight:900;color:#e11d48;background:#ffe4e6;padding:2px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.urgency-sub{font-size:11px;color:#be123c;line-height:1.35;margin-top:6px;font-weight:500}
+.timer-bar-wrap{width:100%;height:4px;background:#f1f5f9;border-radius:4px;margin-bottom:12px;overflow:hidden}
+.timer-bar{height:100%;background:#e11d48;transition:width 1s linear}
+.timer-bar.urgent{background:#dc2626}
+
+.data-row{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;font-size:12.5px;text-align:left}
+.data-lbl{color:#64748b;font-weight:600}
+.data-val{color:#0f172a;font-weight:800}
+
+.clabe-box{background:#f8fafc;border:2px dashed #059669;border-radius:14px;padding:14px 12px;margin:12px 0;text-align:center}
+.clabe-title{font-size:11px;font-weight:800;color:#059669;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.clabe-num{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;font-size:17px;font-weight:800;color:#0f172a;letter-spacing:1.5px;word-break:break-all;margin-bottom:10px}
+.btn-copiar{width:100%;padding:14px;background:#059669;color:white;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s}
+.btn-copiar.copied{background:#166534}
+
+.steps-box{background:#f8fafc;border-radius:12px;padding:12px 14px;margin-top:10px;text-align:left}
+.step-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;font-size:12px;color:#475569;line-height:1.4}
+.step-item:last-child{margin-bottom:0}
+.step-num{width:18px;height:18px;border-radius:50%;background:#e2e8f0;font-size:10px;font-weight:800;color:#0f172a;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+
+.btn-copy-mini{background:#e2e8f0;border:none;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;color:#334155;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:background .2s}
+.btn-copy-mini:hover{background:#cbd5e1}
+.btn-copy-mini.copied{background:#16a34a;color:#fff}
+
+.btn-confirmar-pago{width:100%;margin-top:10px;padding:12px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;font-size:13px;font-weight:800;color:#166534;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
+.btn-confirmar-pago:hover{background:#dcfce7}
+.btn-confirmar-pago:active{transform:scale(0.98)}
+
+.verifying-spinner{width:68px;height:68px;border-radius:50%;margin:0 auto 14px;position:relative;display:flex;align-items:center;justify-content:center}
+.verifying-ring{position:absolute;inset:0;border:3px solid #e2e8f0;border-top-color:#059669;border-radius:50%;animation:spin 1s linear infinite}
+.verifying-bar-wrap{width:100%;max-width:280px;height:5px;background:#e2e8f0;border-radius:99px;margin:10px auto;overflow:hidden}
+.verifying-bar{height:100%;background:linear-gradient(90deg,#059669,#10b981);animation:pulseProgress 2s ease-in-out infinite}
+@keyframes pulseProgress{0%{width:15%;margin-left:0}50%{width:60%;margin-left:25%}100%{width:20%;margin-left:80%}}
+
+#toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-120px);background:#0f172a;color:white;padding:12px 20px;border-radius:12px;font-size:13.5px;font-weight:700;z-index:999999;transition:transform .3s;display:flex;align-items:center;gap:8px;width:calc(100% - 32px);max-width:400px;box-shadow:0 8px 30px rgba(0,0,0,0.3)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="toast"><span id="toastMsg">Por favor completa tus datos</span></div>
+
+<div class="topbar">
+  <span>🔒</span>
+  <span>PAGO SEGURO Y PROTEGIDO · SPEI MÉXICO</span>
+</div>
+
+<div class="container">
+
+  <div class="saldo-card">
+    <p class="saldo-label">Tu saldo acumulado</p>
+    <div class="saldo-value" id="saldoValue">$ 4,970.00 MXN</div>
+    <div class="saldo-confirm">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      Saldo retenido listo para dispersión bancaria
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-label">Detalle de Liberación:</p>
+    <div class="confirm-row">
+      <div class="tiktok-icon-wrap">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.22 8.22 0 004.84 1.56V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+      </div>
+      <div>
+        <p class="confirm-name">Tarifa Oficial de Verificación TikTok México</p>
+        <p class="confirm-price" id="priceConfirm">$ 49.00 MXN</p>
+      </div>
+    </div>
+    <div class="total-row">
+      <span class="total-label">Total a pagar:</span>
+      <span class="total-value" id="priceTotal">$ 49.00 MXN</span>
+    </div>
+    <div class="libera-badge">✓ Paga la tarifa oficial de TikTok y recibe tus <strong id="saldoBadge">$ 4,970.00 MXN</strong> + $ 49.00 MXN devueltos en tu banco.</div>
+  </div>
+
+  <!-- Resumen de cuenta receptora vinculada -->
+  <div class="card" id="cuentaDestinoCard" style="display:none;background:#f8fafc;border:1.5px solid #bbf7d0;padding:16px;border-radius:14px;margin-bottom:16px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:18px;">🏦</span>
+        <span style="font-size:12px;font-weight:800;color:#0f172a;text-transform:uppercase;">Cuenta Receptora Vinculada</span>
+      </div>
+      <span style="background:#dcfce7;color:#16a34a;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;">✓ Verificada</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#fff;border-radius:8px;font-size:13px;border:1px solid #e2e8f0;margin-bottom:6px;">
+      <span style="color:#64748b;">Banco Destino:</span>
+      <strong id="cardDestinoBanco" style="color:#0f172a;">BBVA México</strong>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#fff;border-radius:8px;font-size:13px;border:1px solid #e2e8f0;margin-bottom:6px;">
+      <span style="color:#64748b;">Cuenta / CLABE:</span>
+      <strong id="cardDestinoCuenta" style="color:#0f172a;">•••• 4892</strong>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:#f0fdf4;border-radius:8px;font-size:13px;border:1px solid #bbf7d0;color:#16a34a;">
+      <span>Total a recibir en tu cuenta:</span>
+      <strong id="cardDestinoTotal" style="font-size:15px;font-weight:900;">$ 5,019.00 MXN</strong>
+    </div>
+  </div>
+
+  <!-- Formulario de datos -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <h2>Datos del Titular de la Cuenta</h2>
+    </div>
+
+    <div class="field">
+      <label for="inputNome">Nombre y Apellidos</label>
+      <input type="text" id="inputNome" placeholder="Ej. Juan Carlos Pérez Morales" autocomplete="name" />
+      <span class="field-error-msg">Ingresa tu nombre y apellido completo</span>
+    </div>
+
+    <div class="field">
+      <label for="inputEmail">Correo Electrónico</label>
+      <input type="email" id="inputEmail" placeholder="Ej. juan.perez@gmail.com" autocomplete="email" />
+      <span class="field-error-msg">Ingresa un correo electrónico válido</span>
+    </div>
+
+    <div class="field">
+      <label for="inputPhone">Teléfono Celular (10 dígitos)</label>
+      <input type="tel" id="inputPhone" placeholder="Ej. 55 1234 5678" maxlength="15" autocomplete="tel" />
+      <span class="field-error-msg">Ingresa un número telefónico válido</span>
+    </div>
+
+    <button type="button" class="btn-pagar" id="btnPagar">
+      <div class="spinner"></div>
+      <span class="btn-text">LIBERAR MI SALDO POR SPEI</span>
+    </button>
+
+    <div class="secure-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Validación bancaria cifrada con tecnología SSL de 256 bits</span>
+    </div>
+
+    <div class="guarantee-box">
+      🛡️ <strong>Garantía Oficial TikTok Rewards México:</strong> Esta tarifa de verificación es el protocolo oficial de seguridad de TikTok para certificar la cuenta bancaria del titular. Los $ 49.00 MXN son reembolsados al 100% y transferidos directamente a tu cuenta bancaria junto con tu saldo acumulado.
+    </div>
+  </div>
+
+  <!-- SECCIÓN DE PROVA SOCIAL LIMPIA Y LEGIBLE (NO SE ACUMULA) -->
+  <div class="card proof-card">
+    <div class="proof-header">
+      <span class="proof-badge">✓ Liquidaciones en Tiempo Real</span>
+      <span class="proof-sub">Sistema SPEI Banxico</span>
+    </div>
+
+    <div class="proof-list">
+      <div class="proof-item">
+        <div class="proof-item-left">
+          <div class="proof-avatar">MT</div>
+          <div class="proof-meta">
+            <div class="proof-user">Mariana T. <span style="color:#94a3b8;font-size:11px;">(Monterrey)</span></div>
+            <div class="proof-bank">Transferencia a <strong>Nu México</strong> · Hace 3 min</div>
+          </div>
+        </div>
+        <div>
+          <div class="proof-amount">+$ 4,970.00 MXN</div>
+          <div class="proof-status">● Dispersado</div>
+        </div>
+      </div>
+
+      <div class="proof-item">
+        <div class="proof-item-left">
+          <div class="proof-avatar">JM</div>
+          <div class="proof-meta">
+            <div class="proof-user">Jorge M. <span style="color:#94a3b8;font-size:11px;">(CDMX)</span></div>
+            <div class="proof-bank">Transferencia a <strong>BBVA Bancomer</strong> · Hace 7 min</div>
+          </div>
+        </div>
+        <div>
+          <div class="proof-amount">+$ 4,970.00 MXN</div>
+          <div class="proof-status">● Dispersado</div>
+        </div>
+      </div>
+
+      <div class="proof-item">
+        <div class="proof-item-left">
+          <div class="proof-avatar">AR</div>
+          <div class="proof-meta">
+            <div class="proof-user">Alejandra R. <span style="color:#94a3b8;font-size:11px;">(Guadalajara)</span></div>
+            <div class="proof-bank">Transferencia a <strong>Santander</strong> · Hace 12 min</div>
+          </div>
+        </div>
+        <div>
+          <div class="proof-amount">+$ 4,970.00 MXN</div>
+          <div class="proof-status">● Dispersado</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-highlight">
+      <div class="review-stars">
+        <span>★★★★★</span>
+        <span class="review-tag">✓ Verificado</span>
+      </div>
+      <p class="review-quote">“Dudé por los $49 de verificación, pero me los devolvieron completos con mis $4,970 a mi cuenta bancaria en menos de 5 minutos. 100% real.”</p>
+      <div class="review-author">— <strong>Karla Ivette B.</strong> · Retiro exitoso vía SPEI</div>
+    </div>
+
+    <div class="proof-trust-footer">
+      <span>🛡️ Regulado por el Banco de México</span>
+      <span>·</span>
+      <span>⭐ 4.9/5 Satisfacción</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- SPEI MODAL -->
+<div class="modal-overlay" id="speiModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" id="modalClose" type="button">&times;</button>
+    
+    <div id="modalMainContent">
+      <div class="flag-pill">
+        <span>🇲🇽</span>
+        <span>TRANSFERENCIA SPEI BANXICO</span>
+      </div>
+      <h3 class="modal-title">Transfiere desde tu Banca Móvil</h3>
+      <p class="modal-subtitle">Hola <strong id="nomeModal"></strong>, realiza la transferencia SPEI para liberar tu saldo:</p>
+
+      <div class="amount-card">
+        <div class="amount-lbl">Monto exacto a transferir</div>
+        <div class="amount-val" id="modalAmount">$ 49.00 MXN</div>
+      </div>
+
+      <div class="urgency-box">
+        <div class="urgency-head">
+          <span>⚠️ Tu saldo de <strong id="modalUrgencySaldo">$ 4,970.00 MXN</strong> expira en:</span>
+          <strong class="timer-count" id="timerCount">15:00</strong>
+        </div>
+        <div class="timer-bar-wrap" style="margin-top:8px;margin-bottom:6px;">
+          <div class="timer-bar" id="timerBar" style="width: 100%;"></div>
+        </div>
+        <p class="urgency-sub">Si no se acredita la tarifa en este plazo, tu saldo acumulado se transferirá automáticamente al siguiente usuario en la lista de espera.</p>
+      </div>
+
+      <div class="data-row">
+        <span class="data-lbl">Banco Receptor:</span>
+        <span class="data-val" id="bankNameDisplay">STP (Sistema de Transferencias)</span>
+      </div>
+      <div class="data-row" style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <span class="data-lbl">Beneficiario:</span>
+          <span class="data-val" id="beneficiaryDisplay">TikTok Rewards México</span>
+        </div>
+        <button type="button" class="btn-copy-mini" id="btnCopiarBeneficiario" title="Copiar Beneficiario">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copiar</span>
+        </button>
+      </div>
+      <div class="data-row" style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <span class="data-lbl">Concepto:</span>
+          <span class="data-val" id="conceptoDisplay">Verificación</span>
+        </div>
+        <button type="button" class="btn-copy-mini" id="btnCopiarConcepto" title="Copiar Concepto">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copiar</span>
+        </button>
+      </div>
+
+      <div class="clabe-box">
+        <div class="clabe-title">CLABE Interbancaria SPEI (18 dígitos)</div>
+        <div class="clabe-num" id="clabeDisplay">Cargando CLABE...</div>
+        <button class="btn-copiar" id="btnCopiarClabe" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copiar CLABE Interbancaria</span>
+        </button>
+        <button class="btn-confirmar-pago" id="btnJaPaguei" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span>YA REALICÉ MI TRANSFERENCIA</span>
+        </button>
+      </div>
+
+      <div class="steps-box">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div>Abre tu app bancaria (<strong>BBVA, Nu, Banamex, Banorte, Santander, Hey Banco</strong>, etc.).</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div>Selecciona <strong>Transferir</strong> y pega la <strong>CLABE de 18 dígitos</strong>. (Si tu banco te pide elegir institución, selecciona <strong>STP</strong>).</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div>Transfiere los <strong>$ 49.00 MXN</strong> exactos. Tu saldo de <strong>$ 4,970.00 MXN</strong> + tu reembolso se liberan de inmediato.</div>
+        </div>
+      </div>
+
+      <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px 12px;font-size:11.5px;color:#15803d;text-align:left;margin-top:10px;line-height:1.4;">
+        🛡️ <strong>Garantía de Devolución Oficial:</strong> Tus $ 49.00 MXN se reintegran automáticamente al saldo transferido a tu cuenta bancaria.
+      </div>
+    </div>
+
+    <!-- PANTALLA DE VALIDACIÓN INTERBANCARIA -->
+    <div id="modalVerifyingBox" style="display:none;padding:22px 10px;text-align:center;">
+      <div class="verifying-spinner">
+        <div class="verifying-ring"></div>
+        <span style="font-size:24px;">🇲🇽</span>
+      </div>
+      <h3 style="font-size:18px;font-weight:800;color:#0f172a;margin-bottom:6px;">Detectando tu transferencia SPEI...</h3>
+      <p style="font-size:12.5px;color:#475569;line-height:1.5;margin-bottom:12px;">
+        La acreditación interbancaria en el <strong>Banco de México / STP</strong> toma entre <strong>30 a 60 segundos</strong>.<br>
+        <span style="color:#059669;font-weight:700;">● Mantén esta pantalla abierta para recibir tus $ 4,970.00 MXN</span>
+      </p>
+      <div class="verifying-bar-wrap">
+        <div class="verifying-bar"></div>
+      </div>
+      <p style="font-size:11px;color:#94a3b8;margin-top:8px;">Consulta automática en tiempo real cada 1.5s</p>
+      <button type="button" id="btnVolverClabe" style="background:none;border:none;color:#64748b;font-size:11.5px;font-weight:700;text-decoration:underline;margin-top:14px;cursor:pointer;">
+        ← Ver datos de la CLABE de nuevo
+      </button>
+    </div>
+
+    <div id="modalSuccessBox" style="display:none;padding:25px 10px;">
+      <div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;border:3px solid #16a34a;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:#16a34a;">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3 style="font-size:20px;font-weight:900;color:#166534;margin-bottom:6px;">¡Transferencia SPEI Confirmada!</h3>
+      <p style="font-size:13px;color:#475569;margin-bottom:8px;">Acreditada con éxito en Banco de México.</p>
+      <p style="font-size:12px;color:#94a3b8;">Redirigiendo a la siguiente pantalla...</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var taxaParam = parseFloat(params.get('taxa') || params.get('valor') || '49.00');
+  if (isNaN(taxaParam) || taxaParam <= 0) taxaParam = 49.00;
+
+  var totalParam = parseFloat(params.get('total') || params.get('saldo') || '4970.00');
+  if (isNaN(totalParam) || totalParam <= 0) totalParam = 4970.00;
+
+  function fmt(v){ return '$ ' + v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + ' MXN'; }
+
+  document.getElementById('saldoValue').textContent = fmt(totalParam);
+  document.getElementById('saldoBadge').textContent = fmt(totalParam);
+  if (document.getElementById('modalUrgencySaldo')) document.getElementById('modalUrgencySaldo').textContent = fmt(totalParam);
+  document.getElementById('priceConfirm').textContent = fmt(taxaParam);
+  document.getElementById('priceTotal').textContent = fmt(taxaParam);
+  document.getElementById('modalAmount').textContent = fmt(taxaParam);
+
+  // Disparar InitiateCheckout al cargar el checkout
+  try {
+    if (typeof window.trackTikTokInitiateCheckout === 'function') {
+      window.trackTikTokInitiateCheckout(taxaParam, 'MXN');
+    }
+  } catch(e) {}
+
+  // Prellenar automáticamente con datos del Paso 3 y cuenta receptora
+  try {
+    var savedName = params.get('name') || localStorage.getItem('ttk_name') || sessionStorage.getItem('spei_nombre') || '';
+    var savedBank = params.get('bank') || localStorage.getItem('ttk_bank') || sessionStorage.getItem('bank_destino') || '';
+    var savedKey = params.get('key') || localStorage.getItem('ttk_key') || sessionStorage.getItem('spei_cuenta') || '';
+    var savedPhone = localStorage.getItem('ttk_phone') || (savedKey && savedKey.length === 10 && /^\d+$/.test(savedKey) ? savedKey : '');
+
+    var bankMap = {
+      'bbva': 'BBVA México',
+      'nu': 'Nu México',
+      'banamex': 'Citibanamex',
+      'santander': 'Santander México',
+      'banorte': 'Banorte',
+      'azteca': 'Banco Azteca',
+      'heybanco': 'Hey Banco',
+      'mercadopago': 'Mercado Pago Wallet',
+      'hsbc': 'HSBC México',
+      'scotiabank': 'Scotiabank',
+      'otro': 'Banco con SPEI'
+    };
+
+    if (savedBank || savedKey) {
+      var destinoCard = document.getElementById('cuentaDestinoCard');
+      if (destinoCard) destinoCard.style.display = 'block';
+      var bancoEl = document.getElementById('cardDestinoBanco');
+      if (bancoEl && savedBank) bancoEl.textContent = bankMap[savedBank.toLowerCase()] || savedBank;
+      var cuentaEl = document.getElementById('cardDestinoCuenta');
+      if (cuentaEl && savedKey) cuentaEl.textContent = savedKey.length > 4 ? ('•••• ' + savedKey.slice(-4)) : ('•••• ' + savedKey);
+      var totalDestEl = document.getElementById('cardDestinoTotal');
+      if (totalDestEl) totalDestEl.textContent = fmt(totalParam + taxaParam);
+    }
+
+    if (savedName && document.getElementById('inputNome')) document.getElementById('inputNome').value = savedName;
+    if (savedPhone && document.getElementById('inputPhone')) document.getElementById('inputPhone').value = savedPhone;
+
+    var rawLead = localStorage.getItem('lead_data') || localStorage.getItem('ttk_customer') || sessionStorage.getItem('lead_data');
+    if (rawLead) {
+      var lead = JSON.parse(rawLead);
+      if (!document.getElementById('inputNome').value && (lead.nome || lead.name)) document.getElementById('inputNome').value = lead.nome || lead.name;
+      if (!document.getElementById('inputEmail').value && lead.email) document.getElementById('inputEmail').value = lead.email;
+      if (!document.getElementById('inputPhone').value && lead.phone) document.getElementById('inputPhone').value = lead.phone;
+    }
+  } catch(e) {}
+
+  var CURRENT_CLABE = '';
+  var CURRENT_TX = '';
+  var pollingTimer = null;
+  var countdownTimer = null;
+  var _pollingAtivo = false;
+
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(function(){ t.classList.remove('show'); }, 3000);
+  }
+
+  function validarEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+  document.getElementById('btnPagar').addEventListener('click', function(){
+    var nomeEl = document.getElementById('inputNome');
+    var emailEl = document.getElementById('inputEmail');
+    var phoneEl = document.getElementById('inputPhone');
+
+    var nome = nomeEl.value.trim();
+    var email = emailEl.value.trim();
+    var phone = phoneEl.value.trim();
+
+    var ok = true;
+    nomeEl.classList.remove('error'); emailEl.classList.remove('error');
+
+    if (nome.split(' ').filter(function(p){ return p.length > 0; }).length < 2) {
+      nomeEl.classList.add('error'); ok = false;
+    }
+    if (!validarEmail(email)) {
+      emailEl.classList.add('error'); ok = false;
+    }
+    if (!ok) {
+      showToast('👆 Por favor ingresa tu nombre completo y correo válido');
+      return;
+    }
+
+    var customerPayload = {
+      nome: nome,
+      name: nome,
+      email: email,
+      phone: phone,
+      bank: localStorage.getItem('ttk_bank') || sessionStorage.getItem('bank_destino') || '',
+      key: localStorage.getItem('ttk_key') || sessionStorage.getItem('spei_cuenta') || ''
+    };
+    try {
+      localStorage.setItem('lead_data', JSON.stringify(customerPayload));
+      localStorage.setItem('ttk_customer', JSON.stringify(customerPayload));
+      sessionStorage.setItem('lead_data', JSON.stringify(customerPayload));
+      localStorage.setItem('ttk_has_generated', 'true');
+    } catch(e) {}
+
+    if (window.__isGeneratingSpei) return;
+
+    // Verificar si ya existe una orden activa no expirada para no duplicar en XPag
+    try {
+      var cachedRaw = sessionStorage.getItem('active_spei_step5');
+      if (cachedRaw) {
+        var cached = JSON.parse(cachedRaw);
+        if (cached && cached.clabe && cached.transaction_id && (Date.now() - (cached.created_at || 0) < 14 * 60 * 1000) && cached.amount === taxaParam) {
+          console.log('[SPEI Paso 5] Reutilizando orden activa pendiente:', cached.transaction_id);
+          CURRENT_CLABE = cached.clabe;
+          CURRENT_TX = cached.transaction_id;
+          openSpeiModal(nome, cached);
+          return;
+        }
+      }
+    } catch(e) {}
+
+    window.__isGeneratingSpei = true;
+    var btn = this;
+    var btnText = btn.querySelector('.btn-text');
+    btn.classList.add('loading');
+    btnText.textContent = 'Generando Orden SPEI...';
+
+    fetch('/api/spei', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        amount: taxaParam,
+        name: nome,
+        email: email,
+        phone: phone,
+        offer: 'Tarifa de Confirmación TikTok Rewards',
+        description: 'Tarifa de Verificación de Cuenta TikTok México',
+        src: params.get('src') || params.get('utm_source') || '',
+        utm_source: params.get('utm_source') || '',
+        utm_medium: params.get('utm_medium') || '',
+        utm_campaign: params.get('utm_campaign') || ''
+      })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      window.__isGeneratingSpei = false;
+      btn.classList.remove('loading');
+      btnText.textContent = 'LIBERAR MI SALDO POR SPEI';
+
+      if (!data || !data.success || !data.clabe) {
+        showToast('❌ ' + ((data && data.error) || 'Error al generar la orden SPEI. Intenta de nuevo.'));
+        return;
+      }
+
+      CURRENT_CLABE = data.clabe;
+      CURRENT_TX = data.transaction_id || data.payment_code || data.transactionKey;
+
+      try {
+        sessionStorage.setItem('active_spei_step5', JSON.stringify({
+          clabe: data.clabe,
+          transaction_id: CURRENT_TX,
+          bank_name: data.bank_name,
+          beneficiary: data.beneficiary,
+          amount: taxaParam,
+          created_at: Date.now()
+        }));
+      } catch(e) {}
+
+      openSpeiModal(nome, data);
+    })
+    .catch(function(err){
+      window.__isGeneratingSpei = false;
+      btn.classList.remove('loading');
+      btnText.textContent = 'LIBERAR MI SALDO POR SPEI';
+      showToast('❌ Error de conexión al generar orden SPEI');
+    });
+  });
+
+  function openSpeiModal(nome, data){
+    document.getElementById('nomeModal').textContent = nome.split(' ')[0];
+    document.getElementById('clabeDisplay').textContent = data.clabe;
+    if (data.bank_name) document.getElementById('bankNameDisplay').textContent = data.bank_name;
+    if (data.beneficiary) document.getElementById('beneficiaryDisplay').textContent = data.beneficiary;
+
+    document.getElementById('modalMainContent').style.display = 'block';
+    document.getElementById('modalSuccessBox').style.display = 'none';
+
+    var modal = document.getElementById("speiModal");
+    modal.classList.add("active");
+    document.body.classList.add("modal-open");
+    var modalBox = modal.querySelector(".modal");
+    if (modalBox) modalBox.scrollTop = 0;
+
+    startCountdown(15 * 60);
+    startPolling(CURRENT_TX);
+  }
+
+  function startCountdown(duration){
+    if (countdownTimer) clearInterval(countdownTimer);
+    var rem = duration;
+    var elCount = document.getElementById('timerCount');
+    var elBar = document.getElementById('timerBar');
+
+    countdownTimer = setInterval(function(){
+      if (rem <= 0) {
+        clearInterval(countdownTimer);
+        elCount.textContent = '00:00';
+        return;
+      }
+      rem--;
+      var m = String(Math.floor(rem / 60)).padStart(2, '0');
+      var s = String(rem % 60).padStart(2, '0');
+      elCount.textContent = m + ':' + s;
+      elBar.style.width = ((rem / duration) * 100) + '%';
+      if (rem <= 120) {
+        elCount.classList.add('urgent');
+        elBar.classList.add('urgent');
+      }
+    }, 1000);
+  }
+
+  function startPolling(tx, intervalMs){
+    var interval = intervalMs || 2500;
+    _pollingAtivo = true;
+    if (pollingTimer) clearInterval(pollingTimer);
+    pollingTimer = setInterval(function(){
+      fetch('/api/spei-status?id=' + encodeURIComponent(tx))
+        .then(function(r){ return r.json(); })
+        .then(function(res){
+          if (res && res.paid) {
+            _pollingAtivo = false;
+            try { sessionStorage.removeItem('active_spei_step5'); } catch(e) {}
+            clearInterval(pollingTimer);
+            pollingTimer = null;
+            if (countdownTimer) clearInterval(countdownTimer);
+
+            if (typeof window.trackTikTokSale === 'function') {
+              window.trackTikTokSale(taxaParam, 'MXN', tx);
+            }
+
+            document.getElementById('modalMainContent').style.display = 'none';
+            if (document.getElementById('modalVerifyingBox')) document.getElementById('modalVerifyingBox').style.display = 'none';
+            document.getElementById('modalSuccessBox').style.display = 'block';
+
+            setTimeout(function(){
+              var leadSaved = {};
+              try {
+                leadSaved = JSON.parse(localStorage.getItem('lead_data') || sessionStorage.getItem('lead_data') || '{}');
+              } catch(e) {}
+              var dest = new URL('/up1', window.location.origin);
+              params.forEach(function(v, k){ dest.searchParams.set(k, v); });
+              var cNome = leadSaved.nome || leadSaved.name || '';
+              var cEmail = leadSaved.email || '';
+              var cPhone = leadSaved.phone || '';
+              if (cNome) dest.searchParams.set('name', cNome);
+              if (cEmail) dest.searchParams.set('email', cEmail);
+              if (cPhone) dest.searchParams.set('phone', cPhone);
+              window.location.href = dest.toString();
+            }, 1200);
+          }
+        })
+        .catch(function(){});
+    }, interval);
+  }
+
+  function copyWithFallback(texto, onSuccess){
+    if (!texto) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(onSuccess).catch(function(){
+        fallbackCopy(texto, onSuccess);
+      });
+    } else {
+      fallbackCopy(texto, onSuccess);
+    }
+  }
+
+  function fallbackCopy(texto, onSuccess){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = texto;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      onSuccess();
+    } catch(e) {
+      showToast('❌ Copia manualmente el dato seleccionado');
+    }
+  }
+
+  function copiarClabe(){
+    if (!CURRENT_CLABE) return;
+    copyWithFallback(CURRENT_CLABE, function(){
+      var btn = document.getElementById('btnCopiarClabe');
+      btn.classList.add('copied');
+      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> <span>¡CLABE Copiada! Pégala en tu Banco</span>';
+      showToast('✓ CLABE copiada al portapapeles');
+      setTimeout(function(){
+        btn.classList.remove('copied');
+        btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> <span>Copiar CLABE Interbancaria</span>';
+      }, 3000);
+    });
+  }
+
+  function copiarTextoGenerico(texto, btnId, msgSucesso){
+    if (!texto) return;
+    copyWithFallback(texto, function(){
+      var btn = document.getElementById(btnId);
+      if (btn) {
+        btn.classList.add('copied');
+        var originalText = btn.innerHTML;
+        btn.innerHTML = '<span>✓ Copiado</span>';
+        showToast(msgSucesso);
+        setTimeout(function(){
+          btn.classList.remove('copied');
+          btn.innerHTML = originalText;
+        }, 2500);
+      }
+    });
+  }
+
+  var btnBenef = document.getElementById('btnCopiarBeneficiario');
+  if (btnBenef) {
+    btnBenef.addEventListener('click', function(){
+      var b = document.getElementById('beneficiaryDisplay').textContent || 'TikTok Rewards México';
+      copiarTextoGenerico(b, 'btnCopiarBeneficiario', '✓ Beneficiario copiado');
+    });
+  }
+
+  var btnConc = document.getElementById('btnCopiarConcepto');
+  if (btnConc) {
+    btnConc.addEventListener('click', function(){
+      copiarTextoGenerico('Verificación', 'btnCopiarConcepto', '✓ Concepto copiado');
+    });
+  }
+
+  var btnJaPaguei = document.getElementById('btnJaPaguei');
+  if (btnJaPaguei) {
+    btnJaPaguei.addEventListener('click', function(){
+      document.getElementById('modalMainContent').style.display = 'none';
+      document.getElementById('modalVerifyingBox').style.display = 'block';
+      checkImmediateFocusStep5();
+      startPolling(CURRENT_TX, 1500);
+    });
+  }
+
+  var btnVolver = document.getElementById('btnVolverClabe');
+  if (btnVolver) {
+    btnVolver.addEventListener('click', function(){
+      document.getElementById('modalVerifyingBox').style.display = 'none';
+      document.getElementById('modalMainContent').style.display = 'block';
+    });
+  }
+
+  document.getElementById('btnCopiarClabe').addEventListener('click', copiarClabe);
+
+  document.getElementById('modalClose').addEventListener('click', function(){
+    if (pollingTimer) {
+      if (!confirm('¿Seguro que deseas salir? Tu orden SPEI está pendiente de pago.')) return;
+      clearInterval(pollingTimer);
+      pollingTimer = null;
+      _pollingAtivo = false;
+    }
+    document.getElementById('speiModal').classList.remove('active');
+    document.body.classList.remove('modal-open');
+  });
+
+  // Auto-restaurar orden activa si el usuario regresa de su banco o refresca la página
+  try {
+    var savedSpeiRaw = sessionStorage.getItem('active_spei_step5') || localStorage.getItem('active_spei_step5');
+    if (savedSpeiRaw) {
+      var savedSpei = JSON.parse(savedSpeiRaw);
+      if (savedSpei && savedSpei.clabe && savedSpei.transaction_id && (Date.now() - (savedSpei.created_at || 0) < 15 * 60 * 1000)) {
+        CURRENT_CLABE = savedSpei.clabe;
+        CURRENT_TX = savedSpei.transaction_id;
+        var leadSaved = JSON.parse(localStorage.getItem('lead_data') || '{}');
+        openSpeiModal(leadSaved.nome || 'Cliente', savedSpei);
+        startPolling(CURRENT_TX, 2000);
+      }
+    }
+  } catch(e) {}
+
+  // Verificación instantánea al volver de la banca móvil (BBVA, Nu, etc.)
+  function checkImmediateFocusStep5() {
+    if (CURRENT_TX && (_pollingAtivo || pollingTimer)) {
+      fetch('/api/spei-status?id=' + encodeURIComponent(CURRENT_TX))
+        .then(function(r){ return r.json(); })
+        .then(function(res){
+          if (res && res.paid) {
+            startPolling(CURRENT_TX, 800);
+          }
+        }).catch(function(){});
+    }
+  }
+
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'visible') checkImmediateFocusStep5();
+  });
+  window.addEventListener('focus', checkImmediateFocusStep5);
+
+})();
+</script>
+
+<script>window.__TTK_HAS_BACKREDIRECT=true;</script>
+<script src="/assets/tracking.js"></script>
+</body>
+</html>

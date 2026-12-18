@@ -1,0 +1,174 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["api/**"]
+
+# ── APIs Serverless (XPAG SPEI + Webhook + TikTok/Meta CAPI) ──
+[[redirects]]
+  from = "/api/spei"
+  to = "/.netlify/functions/spei"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/pix"
+  to = "/.netlify/functions/spei"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/generate_qr_gateway"
+  to = "/.netlify/functions/spei"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/spei-status"
+  to = "/.netlify/functions/spei-status"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/pix-status"
+  to = "/.netlify/functions/spei-status"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/payment-status"
+  to = "/.netlify/functions/spei-status"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/xpag-webhook"
+  to = "/.netlify/functions/xpag-webhook"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/webhook"
+  to = "/.netlify/functions/xpag-webhook"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/webhook"
+  to = "/.netlify/functions/xpag-webhook"
+  status = 200
+  force = true
+
+# ── Rotas do Funil ──
+[[redirects]]
+  from = "/1"
+  to = "/1/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/2"
+  to = "/2/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/3"
+  to = "/3/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/4"
+  to = "/4/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/5"
+  to = "/5/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/back"
+  to = "/back/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/cocina"
+  to = "/cocina/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/recetas"
+  to = "/cocina/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/exito"
+  to = "/exito/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/up1"
+  to = "/up1/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/up2"
+  to = "/up2/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/up3"
+  to = "/up3/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/up4"
+  to = "/up4/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/up5"
+  to = "/up5/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/up6"
+  to = "/up6/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/up7"
+  to = "/up7/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/up8"
+  to = "/up8/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/up9"
+  to = "/up9/index.html"
+  status = 200
+
+# ── Scripts compartilhados ──
+[[redirects]]
+  from = "/botguard.js"
+  to = "/assets/botguard.js"
+  status = 200
+
+[[redirects]]
+  from = "/up-checkout.js"
+  to = "/checkout/up-checkout.js"
+  status = 200
+
+[[redirects]]
+  from = "/qrcode.min.js"
+  to = "/checkout/qrcode.min.js"
+  status = 200
+
+[[redirects]]
+  from = "/tracking.js"
+  to = "/assets/tracking.js"
+  status = 200

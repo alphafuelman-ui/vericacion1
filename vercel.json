@@ -1,0 +1,106 @@
+{
+  "version": 2,
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/1",
+      "destination": "/1/index.html"
+    },
+    {
+      "source": "/cocina",
+      "destination": "/cocina/index.html"
+    },
+    {
+      "source": "/recetas",
+      "destination": "/cocina/index.html"
+    },
+    {
+      "source": "/botguard.js",
+      "destination": "/assets/botguard.js"
+    },
+    {
+      "source": "/2",
+      "destination": "/2/index.html"
+    },
+    {
+      "source": "/3",
+      "destination": "/3/index.html"
+    },
+    {
+      "source": "/4",
+      "destination": "/4/index.html"
+    },
+    {
+      "source": "/5",
+      "destination": "/5/index.html"
+    },
+    {
+      "source": "/back",
+      "destination": "/back/index.html"
+    },
+    {
+      "source": "/up1",
+      "destination": "/up1/index.html"
+    },
+    {
+      "source": "/up2",
+      "destination": "/up2/index.html"
+    },
+    {
+      "source": "/up3",
+      "destination": "/up3/index.html"
+    },
+    {
+      "source": "/up4",
+      "destination": "/up4/index.html"
+    },
+    {
+      "source": "/up5",
+      "destination": "/up5/index.html"
+    },
+    {
+      "source": "/up6",
+      "destination": "/up6/index.html"
+    },
+    {
+      "source": "/up7",
+      "destination": "/up7/index.html"
+    },
+    {
+      "source": "/up8",
+      "destination": "/up8/index.html"
+    },
+    {
+      "source": "/up9",
+      "destination": "/up9/index.html"
+    },
+    {
+      "source": "/exito",
+      "destination": "/exito/index.html"
+    },
+    {
+      "source": "/up-checkout.js",
+      "destination": "/checkout/up-checkout.js"
+    },
+    {
+      "source": "/qrcode.min.js",
+      "destination": "/checkout/qrcode.min.js"
+    },
+    {
+      "source": "/tracking.js",
+      "destination": "/assets/tracking.js"
+    },
+    {
+      "source": "/api/webhook",
+      "destination": "/api/xpag-webhook.js"
+    },
+    {
+      "source": "/webhook",
+      "destination": "/api/xpag-webhook.js"
+    }
+  ]
+}

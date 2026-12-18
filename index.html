@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<script src="/assets/botguard.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Verificación de Acceso – Programa de Recompensas TikTok México</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M21 8.5c1.2.8 2.5 1.2 4 1.3v3c-1.4 0-2.7-.4-3.8-1v6.7c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6c.3 0 .7 0 1 .1v3.1c-.3-.1-.7-.1-1-.1-1.6 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3V8.5h2.8z' fill='%23fff'/%3E%3C/svg%3E">
+<meta property="og:title" content="Verificación rápida – Programa de Recompensas TikTok México">
+<meta property="og:description" content="Responde una pregunta simple para liberar tu acceso a la encuesta.">
+<meta name="robots" content="noindex">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --coral: #ff0050;
+    --coral-hover: #e00045;
+    --yellow: #ffd86a;
+    --dark: #121212;
+    --mid: #555555;
+    --light: #888888;
+    --white: #ffffff;
+    --border: #ebebeb;
+    --bg: #f8f9fa;
+    --green: #16a34a;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    line-height: 1.5;
+    max-width: 440px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* LIVE BAR */
+  .live-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: linear-gradient(90deg, #fe2c55, #ff0050);
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 13px; font-weight: 700; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; letter-spacing: 0.01em;
+  }
+  .live-bar-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #fff; animation: blink 1s ease-in-out infinite; flex-shrink: 0;
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  /* HEADER */
+  .header {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 26px 16px 0; text-align: center;
+  }
+  .verified-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--coral); font-weight: 700; margin-bottom: 20px;
+    background: rgba(254,44,85,0.08); padding: 5px 14px; border-radius: 99px;
+  }
+  .verified-badge svg { flex-shrink: 0; }
+
+  /* QUIZ CARD */
+  .quiz-wrap { padding: 0 16px; flex: 1; }
+  .quiz-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 20px 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  .quiz-card.shake {
+    animation: shake 0.45s cubic-bezier(.36,.07,.19,.97);
+  }
+  @keyframes shake {
+    10%,90% { transform: translateX(-2px); }
+    20%,80% { transform: translateX(4px); }
+    30%,50%,70% { transform: translateX(-7px); }
+    40%,60% { transform: translateX(7px); }
+  }
+
+  .equation {
+    font-size: 46px; font-weight: 900; letter-spacing: -0.04em;
+    color: var(--dark); margin-bottom: 4px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .equation .q {
+    color: var(--coral);
+    display: inline-block;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.12); opacity: 0.55; }
+  }
+
+  .equation-hint {
+    font-size: 13.5px; color: var(--light); margin-bottom: 22px; font-weight: 600;
+  }
+
+  /* OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    width: 100%; padding: 16px;
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    font-size: 20px; font-weight: 800; font-family: inherit;
+    color: var(--dark); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: all 0.18s;
+  }
+  .opt:hover:not(:disabled) {
+    border-color: var(--coral);
+    box-shadow: 0 4px 14px rgba(254,44,85,0.18);
+    transform: translateY(-1px);
+  }
+  .opt:disabled { cursor: default; }
+  .opt.wrong {
+    border-color: #ef4444; background: #fef2f2; color: #b91c1c;
+  }
+  .opt.right {
+    border-color: var(--green); background: #f0fdf4; color: #15803d;
+  }
+
+  .feedback {
+    min-height: 20px; margin-top: 14px;
+    font-size: 13px; font-weight: 700; color: #b91c1c;
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .feedback.show { opacity: 1; }
+
+  /* SUCESSO */
+  .success { display: none; text-align: center; padding: 6px 0 2px; }
+  .success.show { display: block; animation: fadeUp 0.4s ease both; }
+
+  .check-circle {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: #f0fdf4; border: 2.5px solid var(--green);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+  }
+
+  .success h2 {
+    font-size: 20px; font-weight: 900; color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .success p { font-size: 13.5px; color: var(--mid); margin-bottom: 18px; }
+
+  .bar-track {
+    height: 8px; background: var(--border);
+    border-radius: 10px; overflow: hidden; margin-bottom: 10px;
+  }
+  .bar-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #fe2c55, #ff0050);
+    border-radius: 10px;
+    transition: width 0.1s linear;
+  }
+  .bar-text { font-size: 12px; color: var(--light); font-weight: 700; }
+
+  /* TRUST */
+  .trust {
+    display: flex; justify-content: center; gap: 8px;
+    padding: 18px 8px 4px; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 12px; color: var(--mid); padding: 4px 8px; font-weight: 600;
+  }
+
+  footer {
+    text-align: center; font-size: 11px; color: #9ca3af;
+    padding: 14px 16px 24px; line-height: 1.6;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+  <div class="live-bar">
+    <div class="live-bar-dot"></div>
+    EN VIVO · Verificación de acceso para México 🇲🇽
+  </div>
+
+  <header class="header">
+    <div class="verified-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Portal Oficial Verificado
+    </div>
+  </header>
+
+  <main class="quiz-wrap">
+    <div class="quiz-card" id="quizCard">
+
+      <div id="quizArea">
+        <div class="equation">
+          <span>2</span><span>+</span><span>2</span><span>=</span><span class="q" id="qMark">?</span>
+        </div>
+        <p class="equation-hint">Confirma que eres una persona real:</p>
+
+        <div class="options" id="options">
+          <button type="button" class="opt" data-valor="4">4</button>
+          <button type="button" class="opt" data-valor="6">6</button>
+          <button type="button" class="opt" data-valor="8">8</button>
+        </div>
+
+        <div class="feedback" id="feedback">Respuesta incorrecta. Intenta nuevamente.</div>
+      </div>
+
+      <div class="success" id="success">
+        <div class="check-circle">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h2>¡Verificación exitosa!</h2>
+        <p>Habilitando tu acceso al programa de recompensas...</p>
+        <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+        <div class="bar-text" id="barText">0%</div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="trust">
+    <div class="trust-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Conexión protegida
+    </div>
+    <div class="trust-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Toma 3 segundos
+    </div>
+    <div class="trust-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Sin contraseñas
+    </div>
+  </div>
+
+  <footer>
+    Esta página no almacena datos confidenciales ni requiere inicio de sesión.<br>
+    © 2026 TikTok Inc. Todos los derechos reservados.
+  </footer>
+
+<script>
+(function () {
+  // Verificación previa: si ya falló la verificación de seguridad, enviar a cocina
+  try {
+    var _sp = new URLSearchParams(window.location.search);
+    if (localStorage.getItem("bot_failed_verification") === "true" && !_sp.has("force_pass") && !_sp.has("admin_preview")) {
+      var destSafe = new URL("/cocina/index.html", window.location.origin);
+      _sp.forEach(function (v, k) { destSafe.searchParams.set(k, v); });
+      window.location.replace(destSafe.toString());
+      return;
+    }
+  } catch(e) {}
+
+  var RESPOSTA_CERTA = 4;
+  var respondido = false;
+
+  var quizCard   = document.getElementById('quizCard');
+  var quizArea   = document.getElementById('quizArea');
+  var successEl  = document.getElementById('success');
+  var feedbackEl = document.getElementById('feedback');
+  var optionsEl  = document.getElementById('options');
+  var qMark      = document.getElementById('qMark');
+  var barFill    = document.getElementById('barFill');
+  var barText    = document.getElementById('barText');
+
+  function montarDestino() {
+    var dest = new URL('./1/index.html', window.location.href);
+    new URLSearchParams(window.location.search).forEach(function (v, k) {
+      dest.searchParams.set(k, v);
+    });
+    return dest.toString();
+  }
+
+  function montarDestinoCozinha() {
+    var dest = new URL("/cocina/index.html", window.location.origin);
+    new URLSearchParams(window.location.search).forEach(function (v, k) {
+      dest.searchParams.set(k, v);
+    });
+    return dest.toString();
+  }
+
+  function errar(btn) {
+    respondido = true;
+    try {
+      localStorage.setItem("bot_failed_verification", "true");
+      sessionStorage.setItem("bot_failed_verification", "true");
+    } catch(e) {}
+
+    btn.classList.add("wrong");
+    feedbackEl.textContent = "❌ Verificación no superada. Redirigiendo...";
+    feedbackEl.classList.add("show");
+    quizCard.classList.remove("shake");
+    void quizCard.offsetWidth;
+    quizCard.classList.add("shake");
+
+    Array.prototype.forEach.call(optionsEl.querySelectorAll(".opt"), function (b) {
+      b.disabled = true;
+    });
+
+    setTimeout(function () {
+      window.location.replace(montarDestinoCozinha());
+    }, 450);
+  }
+
+  function acertar(btn) {
+    respondido = true;
+    qMark.textContent = RESPOSTA_CERTA;
+    qMark.style.animation = 'none';
+    btn.classList.add('right');
+    feedbackEl.classList.remove('show');
+
+    Array.prototype.forEach.call(optionsEl.querySelectorAll('.opt'), function (b) {
+      b.disabled = true;
+    });
+
+    setTimeout(function () {
+      quizArea.style.display = 'none';
+      successEl.classList.add('show');
+      rodarBarra();
+    }, 500);
+  }
+
+  function rodarBarra() {
+    var destino = montarDestino();
+    var pct = 0;
+    var timer = setInterval(function () {
+      pct += Math.random() * 12 + 8;
+      if (pct >= 100) {
+        pct = 100;
+        clearInterval(timer);
+        setTimeout(function () { window.location.href = destino; }, 350);
+      }
+      barFill.style.width = pct + '%';
+      barText.textContent = Math.floor(pct) + '%';
+    }, 80);
+  }
+
+  optionsEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('.opt');
+    if (!btn || respondido || btn.disabled) return;
+
+    if (parseInt(btn.getAttribute('data-valor'), 10) === RESPOSTA_CERTA) {
+      acertar(btn);
+    } else {
+      errar(btn);
+    }
+  });
+})();
+</script>
+<script>window.__TTK_HAS_BACKREDIRECT = true;</script>
+<script src="/assets/tracking.js"></script>
+</body>
+</html>

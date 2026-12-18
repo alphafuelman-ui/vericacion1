@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Liberación Fiscal SAT — TikTok Recompensas México</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#f7f7f8;color:#111;-webkit-font-smoothing:antialiased;max-width:480px;margin:0 auto;min-height:100vh}
+
+/* Header TikTok */
+.header{background:#fff;border-bottom:1px solid #eee;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.header-brand{display:flex;align-items:center;gap:8px}
+.header-title{font-size:13.5px;font-weight:800;color:#111}
+.header-sub{font-size:10px;color:#888}
+.header-badge{background:#fe2c55;color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px}
+
+/* Banner de sucesso */
+.success-banner{background:linear-gradient(135deg,#fe2c55,#ff0050);padding:22px 16px;text-align:center;color:#fff}
+.success-icon{width:52px;height:52px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:24px}
+.success-title{font-size:18px;font-weight:900;margin-bottom:4px}
+.success-sub{font-size:13px;opacity:.9}
+
+/* Saldo card */
+.saldo-card{background:#fff;margin:12px;border-radius:16px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid #eee}
+.saldo-lbl{font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.saldo-val{font-size:40px;font-weight:900;color:#111;letter-spacing:-0.03em;line-height:1;margin-bottom:6px}
+.saldo-sub{font-size:12px;color:#15803d;display:flex;align-items:center;gap:6px;font-weight:600}
+.saldo-dot{width:7px;height:7px;border-radius:50%;background:#16a34a;flex-shrink:0}
+
+/* Steps */
+.steps{background:#fff;margin:0 12px 12px;border-radius:16px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid #eee}
+.steps-title{font-size:11.5px;font-weight:800;color:#888;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+.step-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.step-row:last-child{margin-bottom:0}
+.step-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.step-icon.done{background:#dcfce7}
+.step-icon.active{background:#fff1f2;border:2px solid #fe2c55}
+.step-icon.next{background:#f1f5f9}
+.step-info{flex:1}
+.step-name{font-size:13px;font-weight:800;color:#111}
+.step-name.muted{color:#94a3b8}
+.step-desc{font-size:11.5px;color:#64748b;margin-top:2px}
+.step-connector{width:2px;height:16px;background:#e2e8f0;margin-left:17px;margin-bottom:-4px;margin-top:-8px}
+
+/* Tarifa Fiscal Card */
+.iof-card{background:#fff;margin:0 12px 12px;border-radius:16px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid #eee}
+.iof-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.iof-title{font-size:14px;font-weight:800;color:#111}
+.iof-badge{background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:800;padding:4px 8px;border-radius:6px;letter-spacing:0.5px}
+.iof-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:13px}
+.iof-lbl{color:#64748b;font-weight:600}
+.iof-val{font-weight:800;color:#111}
+.iof-val.red{color:#dc2626}
+.iof-val.green{color:#16a34a;font-size:16px}
+.receive-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;font-size:12px;color:#15803d;font-weight:700;margin-top:12px;text-align:center}
+
+/* Timer */
+.timer-card{background:#fff;margin:0 12px 12px;border-radius:14px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border:1px solid #eee}
+.timer-left{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#64748b;font-weight:600}
+.timer-dot{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.timer-val{font-size:17px;font-weight:900;color:#dc2626;font-variant-numeric:tabular-nums}
+
+.live-bar{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#64748b;margin-bottom:12px}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#16a34a}
+
+/* Boton */
+.btn-wrap{padding:0 12px 18px}
+.pay-btn{width:100%;background:linear-gradient(90deg,#fe2c55,#ff0050);color:#fff;border:none;border-radius:14px;padding:18px;font-size:15px;font-weight:900;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 24px rgba(254,44,85,0.35);transition:transform .15s}
+.pay-btn:active{transform:scale(.98)}
+.pay-note{text-align:center;font-size:11.5px;color:#94a3b8;margin-top:8px}
+.btn-spinner{display:none;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pay-btn.loading .btn-spinner{display:block}
+
+/* Depos */
+.depos-wrap{padding:12px;background:#fff;margin:0 12px 24px;border-radius:16px;border:1px solid #eee}
+.depos-title{font-size:12.5px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px}
+.depo{display:flex;gap:12px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #f1f5f9}
+.depo:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.depo-av{width:36px;height:36px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.depo-name{font-size:12.5px;font-weight:800;color:#111}
+.depo-stars{color:#f59e0b;font-size:12px;margin-left:4px}
+.depo-text{font-size:12px;color:#475569;margin-top:2px;line-height:1.4}
+.depo-check{font-size:11px;color:#16a34a;font-weight:700;margin-top:3px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-brand">
+    <div>
+      <div class="header-title">TikTok Rewards México 🇲🇽</div>
+      <div class="header-sub">Portal de Dispersión SPEI</div>
+    </div>
+  </div>
+  <div class="header-badge">VERIFICADO</div>
+</div>
+
+<div class="success-banner" style="background:linear-gradient(135deg,#fe2c55,#b91c1c);">
+  <div class="success-icon">⚠️</div>
+  <div class="success-title">PASO OBLIGATORIO DE LIBERACIÓN</div>
+  <div class="success-sub">Tu saldo de $ 4,970.00 MXN requiere la fianza fiscal para dispersarse</div>
+</div>
+
+<div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:14px;margin:12px 12px 0;padding:12px 14px;display:flex;align-items:center;gap:12px;">
+  <div style="font-size:22px;flex-shrink:0;">⏳</div>
+  <div style="font-size:12px;color:#92400e;line-height:1.4;">
+    <strong style="color:#b45309;display:block;font-size:13px;margin-bottom:2px;">Dispersión en Espera de Fianza Fiscal</strong>
+    Tu pago inicial de <strong>$ 49.00 MXN</strong> fue acreditado con éxito. Para transferir tus <strong>$ 4,970.00 MXN</strong> a tu cuenta bancaria, completa la fianza de regularización de <strong>$ 89.00 MXN</strong> (100% reembolsable, recibirás <strong>$ 5,059.00 MXN</strong> en total).
+  </div>
+</div>
+
+<div class="saldo-card">
+  <div class="saldo-lbl">Saldo listo para dispersión</div>
+  <div class="saldo-val" id="saldoVal">$ 4,970.00 MXN</div>
+  <div class="saldo-sub">
+    <div class="saldo-dot"></div>
+    Aprobado · En espera de regularización fiscal SAT
+  </div>
+</div>
+
+<div class="saldo-card" id="leadAccountCard" style="display:none;padding:14px 16px;background:#f8fafc;border:1.5px solid #bbf7d0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+    <span style="font-size:11px;font-weight:800;color:#0f172a;text-transform:uppercase;letter-spacing:.04em;">🏦 Tu Cuenta Receptora</span>
+    <span style="font-size:10px;font-weight:800;color:#15803d;background:#dcfce7;padding:2px 8px;border-radius:99px;">✓ Verificada</span>
+  </div>
+  <div style="font-size:12.5px;color:#334155;display:flex;flex-direction:column;gap:4px;">
+    <div style="display:flex;justify-content:space-between;"><span>Titular:</span><strong id="up1LeadName" style="color:#0f172a;">—</strong></div>
+    <div style="display:flex;justify-content:space-between;"><span>Banco:</span><strong id="up1LeadBank" style="color:#0f172a;">—</strong></div>
+    <div style="display:flex;justify-content:space-between;"><span>Cuenta / CLABE:</span><strong id="up1LeadKey" style="color:#0f172a;">—</strong></div>
+  </div>
+</div>
+
+<div class="steps">
+  <div class="steps-title">Etapas para recibir tu pago</div>
+  <div class="step-row">
+    <div class="step-icon done">✅</div>
+    <div class="step-info">
+      <div class="step-name">Saldo Aprobado</div>
+      <div class="step-desc" id="stepDescVal">$ 4,970.00 MXN disponible para depósito</div>
+    </div>
+  </div>
+  <div class="step-connector"></div>
+  <div class="step-row">
+    <div class="step-icon active">⚠️</div>
+    <div class="step-info">
+      <div class="step-name">Liberación Fiscal SAT México</div>
+      <div class="step-desc">Requerimiento oficial de plataformas digitales</div>
+    </div>
+  </div>
+  <div class="step-connector"></div>
+  <div class="step-row">
+    <div class="step-icon next">💸</div>
+    <div class="step-info">
+      <div class="step-name muted">Dispersión por SPEI</div>
+      <div class="step-desc">Acreditación directa e inmediata en tu banco</div>
+    </div>
+  </div>
+</div>
+
+<div class="iof-card">
+  <div class="iof-header">
+    <div class="iof-title">Resumen de Liquidación Bancaria</div>
+    <div class="iof-badge">ACCIÓN REQUERIDA</div>
+  </div>
+  <div class="iof-row">
+    <span class="iof-lbl">Saldo acumulado</span>
+    <span class="iof-val" id="iofSaldo">$ 4,970.00 MXN</span>
+  </div>
+  <div class="iof-row">
+    <div>
+      <div class="iof-lbl">Fianza de Regularización Fiscal SAT</div>
+      <div style="font-size:10.5px;color:#16a34a;margin-top:1px">✓ 100% Reembolsable en tu transferencia</div>
+    </div>
+    <span class="iof-val red" id="iofTaxa">$ 89.00 MXN</span>
+  </div>
+  <div class="iof-row">
+    <span class="iof-lbl" style="font-weight:800;color:#111">Total a depositar en tu cuenta</span>
+    <span class="iof-val green" id="iofTotal">$ 5,059.00 MXN</span>
+  </div>
+  <div class="receive-box">
+    ✓ <strong>Garantía Fiscal Reembolsable:</strong> Según el Art. 31 del CFF, el depósito de $ 89.00 MXN se te reintegra íntegramente en la misma transferencia (recibirás un total de <strong>$ 5,059.00 MXN</strong> directo a tu banco).
+  </div>
+</div>
+
+<div class="timer-card">
+  <div class="timer-left">
+    <div class="timer-dot"></div>
+    Reserva de cupo fiscal expira en:
+  </div>
+  <div class="timer-val" id="timerVal">15:00</div>
+</div>
+
+<div class="live-bar">
+  <div class="live-dot"></div>
+  <span><strong id="viewCount">54</strong> usuarios regularizando su retiro ahora en México</span>
+</div>
+
+<div class="btn-wrap">
+  <button class="pay-btn" id="payBtn" onclick="handleClick()">
+    <div class="btn-spinner" id="btnSpinner"></div>
+    <span id="btnText">PAGAR LIBERACIÓN FISCAL ($ 89.00 MXN)</span>
+  </button>
+  <p class="pay-note">🔒 Transferencia 100% segura vía SPEI · Banxico / STP</p>
+</div>
+
+<div class="depos-wrap">
+  <div class="depos-title">Usuarios que ya retiraron hoy</div>
+  <div class="depo">
+    <div class="depo-av" style="background:#fe2c55">SM</div>
+    <div>
+      <div><span class="depo-name">Sofía M., CDMX</span><span class="depo-stars">★★★★★</span></div>
+      <div class="depo-text">Pagué la liberación fiscal por SPEI desde BBVA y en menos de 2 minutos cayó todo mi dinero completo. ¡Súper confiable!</div>
+      <div class="depo-check">✓ Depósito de $ 4,970.00 MXN acreditado</div>
+    </div>
+  </div>
+  <div class="depo">
+    <div class="depo-av" style="background:#2563eb">RG</div>
+    <div>
+      <div><span class="depo-name">Rodrigo G., Guadalajara</span><span class="depo-stars">★★★★★</span></div>
+      <div class="depo-text">Tenía dudas al principio, pero la CLABE es oficial y el dinero llegó íntegro a mi tarjeta Nu. Muy recomendado.</div>
+      <div class="depo-check">✓ Depósito de $ 4,970.00 MXN acreditado</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var balance = parseFloat(params.get('total') || localStorage.getItem('ttk_balance') || '4970.00') || 4970.00;
+  var TARIFA = 89.00;
+
+  try {
+    var rawL = localStorage.getItem('lead_data') || localStorage.getItem('ttk_customer') || sessionStorage.getItem('lead_data') || '{}';
+    var ld = JSON.parse(rawL);
+    var lName = params.get('name') || ld.nome || ld.name || localStorage.getItem('ttk_name') || '';
+    var lBank = ld.bank || localStorage.getItem('ttk_bank') || sessionStorage.getItem('bank_destino') || '';
+    var lKey = ld.key || localStorage.getItem('ttk_key') || sessionStorage.getItem('spei_cuenta') || '';
+    var bMap = { bbva:'BBVA México', nu:'Nu México', banamex:'Citibanamex', santander:'Santander México', banorte:'Banorte', azteca:'Banco Azteca', heybanco:'Hey Banco', mercadopago:'Mercado Pago', hsbc:'HSBC México', scotiabank:'Scotiabank', otro:'Banco SPEI' };
+    if (lName || lBank || lKey) {
+      document.getElementById('leadAccountCard').style.display = 'block';
+      document.getElementById('up1LeadName').textContent = lName || 'Titular Verificado';
+      document.getElementById('up1LeadBank').textContent = bMap[String(lBank).toLowerCase()] || lBank || 'Banco SPEI';
+      document.getElementById('up1LeadKey').textContent = lKey ? (lKey.length > 4 ? '•••• ' + lKey.slice(-4) : '•••• ' + lKey) : 'Verificada';
+    }
+  } catch(e) {}
+
+  var fmt = function(v){ return '$ ' + v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + ' MXN'; };
+
+  document.getElementById('saldoVal').textContent = fmt(balance);
+  document.getElementById('stepDescVal').textContent = fmt(balance) + ' disponible para depósito';
+  document.getElementById('iofSaldo').textContent = fmt(balance);
+  document.getElementById('iofTaxa').textContent = '+ ' + fmt(TARIFA);
+  document.getElementById('iofTotal').textContent = fmt(balance + TARIFA);
+  document.getElementById('btnText').textContent = 'REGULARIZAR Y LIBERAR FONDOS (' + fmt(TARIFA) + ')';
+
+  // Timer 15 min
+  var rem = 15 * 60;
+  setInterval(function(){
+    if (rem <= 0) return;
+    rem--;
+    var m = String(Math.floor(rem/60)).padStart(2,'0');
+    var s = String(rem%60).padStart(2,'0');
+    document.getElementById('timerVal').textContent = m + ':' + s;
+  }, 1000);
+
+  window.handleClick = function(){
+    var btn = document.getElementById('payBtn');
+    if (btn) btn.classList.add('loading');
+    setTimeout(function(){
+      if (btn) btn.classList.remove('loading');
+      if (typeof window.abrirCheckoutPix === 'function') {
+        window.abrirCheckoutPix({
+          valor: TARIFA,
+          titulo: 'Liberación Fiscal SAT México',
+          proximoUrl: '/up2'
+        });
+      }
+    }, 400);
+  };
+
+  // Auto-abrir modal de checkout de Up1 para que el cliente reciba la CLABE de inmediato
+  function autoAbrirUp1() {
+    var tentativas = 0;
+    var timerCheck = setInterval(function(){
+      tentativas++;
+      if (typeof window.abrirCheckoutPix === 'function') {
+        clearInterval(timerCheck);
+        window.handleClick();
+      } else if (tentativas > 25) {
+        clearInterval(timerCheck);
+      }
+    }, 150);
+  }
+
+  if (document.readyState === 'complete') {
+    setTimeout(autoAbrirUp1, 1000);
+  } else {
+    window.addEventListener('load', function(){
+      setTimeout(autoAbrirUp1, 1000);
+    });
+  }
+})();
+</script>
+<script src="/checkout/up-checkout.js"></script>
+<script src="/assets/tracking.js"></script>
+</body>
+</html>

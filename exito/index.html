@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Transferencia SPEI Exitosa! — TikTok Rewards México</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M21 8.5c1.2.8 2.5 1.2 4 1.3v3c-1.4 0-2.7-.4-3.8-1v6.7c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6c.3 0 .7 0 1 .1v3.1c-.3-.1-.7-.1-1-.1-1.6 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3V8.5h2.8z' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#fe2c55;--success:#16a34a;--bg:#f4f5f8;--card:#ffffff;--text:#0f172a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;-webkit-font-smoothing:antialiased}
+.topbar{width:100%;background:linear-gradient(90deg,#16a34a,#15803d);color:#fff;text-align:center;padding:12px 16px;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.container{width:100%;max-width:460px;padding:20px 16px 40px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border-radius:20px;padding:24px 20px;box-shadow:0 4px 20px rgba(0,0,0,0.05);border:1px solid #e2e8f0;text-align:center}
+.icon-wrap{width:76px;height:76px;border-radius:50%;background:#dcfce7;border:3px solid #16a34a;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:#16a34a}
+.title{font-size:22px;font-weight:900;color:#0f172a;line-height:1.2;margin-bottom:6px}
+.subtitle{font-size:13px;color:#64748b;line-height:1.5;margin-bottom:20px}
+.pill-status{display:inline-flex;align-items:center;gap:6px;background:#f0fdf4;border:1px solid #bbf7d0;padding:6px 14px;border-radius:99px;font-size:12px;font-weight:800;color:#15803d;margin-bottom:20px}
+.receipt{background:#f8fafc;border-radius:16px;padding:16px;border:1px solid #e2e8f0;text-align:left;margin-bottom:20px}
+.receipt-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:12.5px}
+.receipt-row:last-child{border-bottom:none;padding-top:12px;margin-top:4px}
+.receipt-lbl{color:#64748b;font-weight:600}
+.receipt-val{font-weight:700;color:#0f172a}
+.receipt-val.highlight{font-size:18px;font-weight:900;color:#16a34a}
+.bank-notice{background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:14px;font-size:12px;color:#1e40af;line-height:1.5;text-align:left;margin-bottom:14px}
+.btn-done{width:100%;padding:16px;background:#0f172a;color:#fff;border:none;border-radius:14px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .15s}
+.btn-done:hover{background:#1e293b}
+.security-note{font-size:11px;color:#94a3b8;line-height:1.5;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>✓</span>
+  <span>SISTEMA DE PAGOS ELECTRÓNICOS INTERBANCARIOS (SPEI BANXICO)</span>
+</div>
+
+<div class="container">
+  <div class="card">
+    <div class="icon-wrap">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+
+    <h1 class="title">¡Transferencia Dispersada con Éxito!</h1>
+    <p class="subtitle">Hola <strong id="leadName">Estimado Usuario</strong>, tu saldo y todas tus tarifas reembolsadas han sido liberadas por el protocolo oficial de TikTok Rewards México.</p>
+
+    <div class="pill-status">
+      <span>🟢</span>
+      <span>LIQUIDADA EN BANCO DE MÉXICO</span>
+    </div>
+
+    <div class="receipt">
+      <div class="receipt-row">
+        <span class="receipt-lbl">Institución Emisora:</span>
+        <span class="receipt-val">TikTok Rewards / STP Banxico</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-lbl">Institución Receptora:</span>
+        <span class="receipt-val" id="dispBanco">Banca Móvil México</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-lbl">Cuenta / CLABE:</span>
+        <span class="receipt-val" id="dispCuenta">•••• Verificada</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-lbl">Clave de Rastreo SPEI:</span>
+        <span class="receipt-val" style="font-family:monospace;font-size:11px;" id="dispRastreo">SPEI-2026-BANXICO-88492</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-lbl">Estado de Liquidación:</span>
+        <span class="receipt-val" style="color:#16a34a;">Acreditada 100%</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-lbl" style="font-weight:800;color:#0f172a;">Total Acreditado:</span>
+        <span class="receipt-val highlight" id="dispTotal">$ 5,019.00 MXN</span>
+      </div>
+    </div>
+
+    <div class="bank-notice">
+      🏦 <strong>Tu dinero ya está disponible:</strong> Abre la aplicación móvil de tu banco (BBVA, Nu, Banorte, Santander, Banco Azteca, etc.) para consultar tu nuevo saldo disponible para retiro en cajeros automáticos o transferencias.
+    </div>
+
+    <button type="button" class="btn-done" onclick="window.location.href='https://www.tiktok.com/@tiktok';">
+      FINALIZAR Y ABRIR TIKTOK
+    </button>
+
+    <p class="security-note">
+      Operación certificada conforme a las Reglas del Sistema de Pagos Electrónicos Interbancarios (SPEI) del Banco de México © 2026.
+    </p>
+  </div>
+</div>
+
+<script>
+(function(){
+  try {
+    var raw = localStorage.getItem('lead_data') || localStorage.getItem('ttk_customer') || sessionStorage.getItem('lead_data');
+    if (raw) {
+      var d = JSON.parse(raw);
+      if (d.nome || d.name) document.getElementById('leadName').textContent = (d.nome || d.name).split(' ')[0];
+      if (d.bank) document.getElementById('dispBanco').textContent = d.bank;
+      if (d.key) document.getElementById('dispCuenta').textContent = d.key.length > 4 ? ('•••• ' + d.key.slice(-4)) : ('•••• ' + d.key);
+    }
+    var savedBal = parseFloat(localStorage.getItem('ttk_balance') || '');
+    if (!isNaN(savedBal) && savedBal > 0) {
+      var totalAcc = savedBal + 49.00;
+      document.getElementById('dispTotal').textContent = '$ ' + totalAcc.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' MXN';
+    }
+    var rndRastreo = 'SPEI-MX-' + Math.floor(100000000 + Math.random() * 900000000);
+    document.getElementById('dispRastreo').textContent = rndRastreo;
+  } catch(e) {}
+})();
+</script>
+<script src="/assets/tracking.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "tkp-xpag-mexico",
+  "private": true,
+  "version": "2.0.0",
+  "type": "commonjs",
+  "description": "Funil TikTok Rewards México (XPAG SPEI) com Tracking e Upsells",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.x"
+  }
+}

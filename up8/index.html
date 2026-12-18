@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Notificación Fiscal Oficial - gob.mx | SHCP México</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f0f2f5; 
+            color: #333;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        .gob-maroon { background-color: #691C32; }
+        .gob-border { border-top: 6px solid #691C32; }
+        .btn-gob { background-color: #691C32; }
+        .btn-gob:hover { background-color: #521627; }
+        .legal-text { color: #555; font-size: 13px; line-height: 1.6; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <header class="bg-white w-full shadow-sm">
+        <div class="max-w-2xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-[#691C32] flex items-center justify-center text-white font-bold text-xs shadow">
+                    MX
+                </div>
+                <div>
+                    <span class="text-sm font-black tracking-wider text-gray-900 uppercase block leading-none">gob.mx</span>
+                    <span class="text-[10px] text-gray-500 font-semibold uppercase">SHCP | SAT México</span>
+                </div>
+            </div>
+            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Portal Certificado</span>
+        </div>
+        <div class="gob-maroon w-full h-1.5 shadow-sm"></div>
+    </header>
+
+    <main class="flex-grow p-4 md:p-8">
+        <div class="max-w-xl mx-auto bg-white gob-border shadow-md rounded-b-xl overflow-hidden">
+            
+            <div class="bg-gray-50 py-6 px-6 flex flex-col items-center border-b border-gray-100 text-center">
+                <span class="text-[10px] font-black text-gray-400 uppercase tracking-[0.25em] mb-1">Secretaría de Hacienda y Crédito Público</span>
+                <p class="text-xs font-black text-gray-700 uppercase tracking-wider">Servicio de Administración Tributaria (SAT)</p>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-center mb-6 pb-3 border-b border-gray-100">
+                    <div class="text-[11px] text-gray-400 font-bold uppercase tracking-widest">
+                        EMISIÓN: <span id="current-date"></span>
+                    </div>
+                    <div class="text-[11px] text-[#691C32] font-black uppercase tracking-widest">
+                        REF: SAT-MX-SPEI-2026
+                    </div>
+                </div>
+
+                <h1 class="text-[#691C32] text-xl md:text-2xl font-black leading-tight mb-5">
+                    Aviso Oficial de Certificación y Desbloqueo Fiscal
+                </h1>
+
+                <div class="space-y-4 text-[#333] text-[14px] leading-relaxed mb-6 text-justify">
+                    <p>
+                        La <strong>Secretaría de Hacienda y Crédito Público (SHCP)</strong> y el <strong>SAT</strong> notifican que se ha identificado un saldo favorable retenido por concepto de recompensas digitales en la plataforma <strong>TikTok Rewards México</strong>. Conforme al marco normativo vigente, para autorizar la liberación definitiva y el depósito irrevocable a su cuenta bancaria vía <strong>SPEI</strong>, es requerida la emisión de la Certificación Oficial gob.mx.
+                    </p>
+
+                    <p>
+                        Al realizar el pago de la cuota administrativa por <strong class="text-black text-base">$ 149.00 MXN</strong>, la totalidad de sus fondos acumulados será transferida de inmediato y en una sola exhibición a su cuenta bancaria.
+                    </p>
+                    
+                    <div class="bg-amber-50 p-4 border-l-4 border-amber-600 rounded-r-lg">
+                        <p class="text-amber-900 font-bold text-xs mb-1.5 uppercase tracking-wide">⚠️ Notificación de Conformidad Bancaria:</p>
+                        <p class="legal-text italic text-[12px] text-amber-800 leading-snug">
+                            Este trámite formaliza el origen lícito de los ingresos digitales de conformidad con las directrices del Banco de México (Banxico) y el Código Fiscal de la Federación (CFF), asegurando una dispersión limpia e inmediata sin retenciones bancarias.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-5 mb-6 border border-gray-200">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Concepto del Trámite:</span>
+                        <span class="text-xs font-bold text-gray-800">Certificación Oficial y Desbloqueo SPEI</span>
+                    </div>
+                    <div class="flex justify-between items-center border-t border-gray-200 pt-3 mt-3">
+                        <span class="text-sm font-black text-gray-800 uppercase tracking-tight">Total a Liquidar:</span>
+                        <span class="text-2xl font-black text-[#691C32] tracking-tight">$ 149.00 MXN</span>
+                    </div>
+                </div>
+
+                <button onclick="irParaCheckout(event)" class="block w-full btn-gob text-white text-center py-4 rounded-xl font-black text-base shadow-lg transition-all active:scale-95 mb-4 border-none cursor-pointer uppercase tracking-wide">
+                    Cubrir Certificación y Liberar Depósito
+                </button>
+
+                <div class="flex items-center justify-center gap-2 opacity-60">
+                    <svg class="w-4 h-4 text-[#691C32]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd"></path></svg>
+                    <span class="text-[9px] font-bold text-gray-500 uppercase tracking-[0.15em]">Autenticado vía gob.mx — Documento Digital Oficial</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center text-gray-400 max-w-xl mx-auto pb-10 px-4">
+            <div class="grid grid-cols-3 gap-2 mb-4 opacity-50 uppercase font-black text-[9px] tracking-wider">
+                <span class="border-r border-gray-300 px-2">SAT MÉXICO</span>
+                <span class="border-r border-gray-300 px-2">BANXICO SPEI</span>
+                <span class="px-2">SHCP GOB.MX</span>
+            </div>
+            <p class="text-[8px] font-medium leading-relaxed italic opacity-70">
+                La emisión y timbrado de este documento se apega a los lineamientos de la Ley de Firma Electrónica Avanzada y normativas vigentes en México.
+            </p>
+        </div>
+    </main>
+
+    <script>
+        function setDate() {
+            const now = new Date();
+            const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+            document.getElementById('current-date').textContent = now.toLocaleDateString('es-MX', options);
+        }
+        window.onload = setDate;
+    </script>
+    <script>
+    function irParaCheckout(event) {
+      if (event && event.preventDefault) event.preventDefault();
+      var opts = {
+        valor: 149.00,
+        titulo: "Certificación Oficial gob.mx",
+        proximoUrl: "/up9"
+      };
+      if (typeof window.abrirCheckoutSpei === "function") {
+        window.abrirCheckoutSpei(opts);
+      } else if (typeof window.abrirCheckoutPix === "function") {
+        window.abrirCheckoutPix(opts);
+      } else {
+        var s = document.createElement("script");
+        s.src = "/checkout/up-checkout.js";
+        s.onload = function() {
+          if (typeof window.abrirCheckoutSpei === "function") {
+            window.abrirCheckoutSpei(opts);
+          } else if (typeof window.abrirCheckoutPix === "function") {
+            window.abrirCheckoutPix(opts);
+          }
+        };
+        document.head.appendChild(s);
+      }
+    }
+    </script>
+    <script src="/assets/tracking.js"></script>
+    <script src="/checkout/qrcode.min.js"></script>
+    <script src="/checkout/up-checkout.js"></script>
+</body>
+</html>

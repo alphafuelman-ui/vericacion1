@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+
+
+    <script
+	src="https://cdn.jsdelivr.net/gh/xTracky/static@latest/utm-handler.js"
+	data-token="TOKEN_XTRACKY_AQUI"
+>
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TikTok Rewards México</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+        body { font-family: 'Inter', sans-serif; margin: 0; background-color: #000; -webkit-tap-highlight-color: transparent; }
+        .tt-pink { background-color: #FE2C55; }
+        .bg-[#004481] { background-color: #830AD1; }
+        .hidden { display: none; }
+
+        /* Estilo App Bancaria México */
+        .receipt-container { background-color: #ffffff; min-height: 100vh; color: #1a1a1a; position: relative; }
+        .label-gray { color: #767676; font-size: 14px; font-weight: 500; }
+        .value-dark { color: #1a1a1a; font-size: 16px; font-weight: 700; }
+        .divider { height: 1px; background-color: #f0f0f0; width: 100%; margin: 18px 0; }
+
+        #confirmBox {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: white;
+            padding: 28px 22px 48px 22px;
+            border-radius: 28px 28px 0 0;
+            box-shadow: 0 -15px 50px rgba(0,0,0,0.18);
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.32, 1, 0.2, 1);
+            z-index: 1000;
+        }
+        #confirmBox.active { transform: translateY(0); }
+
+        .pulse-red { animation: pulse-red 2s infinite; }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(254, 44, 85, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(254, 44, 85, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(254, 44, 85, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="step1" class="min-h-screen flex flex-col items-center justify-center px-8 text-center bg-[#121212]">
+        
+        <div class="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center mb-8 border border-white/10 shadow-2xl">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FE2C55" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+
+        <h2 class="text-white text-3xl font-black mb-4 leading-tight tracking-tight">¡Retiro procesado!</h2>
+        <p class="text-gray-400 text-lg mb-12 max-w-[280px] mx-auto leading-relaxed">El monto acumulado de <span class="text-white font-bold text-xl block mt-2">$ 4,970.00 MXN</span> fue programado para dispersión bancaria vía SPEI.</p>
+        
+        <button onclick="toStep2()" class="w-full tt-pink py-5 text-white font-black uppercase tracking-[0.2em] text-sm rounded-2xl active:scale-95 transition-all shadow-xl">
+            Ver comprobante SPEI
+        </button>
+    </div>
+
+    <div id="step2" class="hidden receipt-container">
+        <div class="flex justify-between items-center px-6 py-6 border-b border-gray-50">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            <div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-[#004481] flex items-center justify-center text-white font-black text-[11px] shadow-sm">SPEI</div><span class="text-xs font-black text-[#004481] uppercase tracking-wider">BANXICO • STP MÉXICO</span></div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#830AD1" stroke-width="2.5"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+        </div>
+
+        <div class="px-8 pt-10 pb-44">
+            <h1 class="text-[24px] font-bold text-[#1a1a1a] mb-10 tracking-tight">Comprobante de Transferencia Interbancaria SPEI</h1>
+            
+            <div class="mb-10">
+                <p class="label-gray mb-1">Valor</p>
+                <p class="text-[38px] font-bold text-[#1a1a1a] leading-tight">$ 4,970.00 MXN</p>
+            </div>
+
+            <div class="space-y-1">
+                <div class="py-1">
+                    <p class="label-gray">Destinatario</p>
+                    <p class="value-dark mt-1" id="destinatarioNombre">María Guadalupe Morales</p>
+                    <p class="text-[#767676] text-[15px]">CURP: MOGM890412HDFR**</p>
+                    <p class="text-[#767676] text-[15px]" id="destinatarioBanco">Institución: 646 - STP / BBVA México</p>
+                </div>
+                <div class="divider"></div>
+                <div class="py-1">
+                    <p class="label-gray">Origen</p>
+                    <p class="value-dark mt-1 uppercase">TIKTOK REWARDS MÉXICO</p>
+                    <p class="text-[#767676] text-[15px]">RFC: TME190822MX9</p>
+                </div>
+                <div class="divider"></div>
+                <div class="py-1">
+                    <p class="label-gray">Clave de Rastreo Banxico</p>
+                    <p class="text-[#767676] text-[13px] font-mono mt-2 break-all uppercase leading-relaxed" id="idTransacao"></p>
+                </div>
+                <div class="divider"></div>
+                <div class="py-1 text-center mt-8">
+                    <p class="label-gray mb-1">Fecha y Hora</p>
+                    <p class="value-dark" id="dataAtual"></p>
+                </div>
+            </div>
+
+            <div class="mt-16 flex justify-center">
+                <div class="flex items-center justify-center gap-2 opacity-40 my-4"><span class="text-[10px] font-black uppercase tracking-[0.2em] text-gray-700">Comprobante Certificado • SPEI Banxico México</span></div>
+            </div>
+        </div>
+
+        <div id="confirmBox">
+            <h3 class="text-[20px] font-black mb-2 text-gray-900">¿Esta cuenta receptora es tuya?</h3>
+            <p class="text-gray-500 text-[14px] mb-8 leading-relaxed">TikTok identificó que los datos bancarios registrados (<b>María Guadalupe Morales</b>) presentan variación con tu CURP/RFC. ¿Deseas autorizar la dispersión de <b>$ 4,970.00 MXN</b> a esta cuenta?</p>
+            <div class="space-y-3">
+                <button class="w-full border-2 border-gray-100 text-gray-300 py-4 rounded-full font-bold text-xs uppercase tracking-widest">Sí, esta cuenta es mía</button>
+                <button onclick="toStep3()" class="w-full bg-[#004481] text-white py-4 rounded-full font-bold text-[15px] shadow-xl uppercase tracking-wider active:scale-95 transition-all">¡NO, CORREGIR MI CLABE SPEI!</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="step3" class="hidden bg-[#f8fafc] min-h-screen text-[#121212]">
+        <div class="bg-[#CC0000] text-white text-center py-4 px-4 text-[12px] font-black uppercase tracking-tight w-full sticky top-0 z-50">
+            ⚠️ VALIDACIÓN PENDIENTE: CONFIRMACIÓN DE CLABE INTERBANCARIA ANTE BANXICO
+        </div>
+
+        <div class="max-w-md mx-auto bg-white min-h-screen shadow-2xl pb-10">
+            <div class="flex justify-between items-center px-6 py-8 border-b border-gray-100">
+                <div class="flex flex-col">
+                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Saldo Retenido</span>
+                    <span class="text-4xl font-black text-red-600 tracking-tighter"> $ 4,970.00 MXN</span>
+                </div>
+            </div>
+
+            <div class="px-6 py-10">
+                <div class="text-center mb-10">
+                    <div class="text-6xl mb-6">🔒</div>
+                    <h1 class="text-[26px] font-black text-slate-800 mb-2 leading-tight">Activación de Protección Bancaria SPEI</h1>
+                    <p class="text-sm font-bold text-red-600 bg-red-50 py-2 px-5 rounded-full inline-block">Validación de cuenta receptora requerida.</p>
+                </div>
+
+                <div class="bg-gray-50 border-2 border-dashed border-red-200 rounded-[2rem] p-7 mb-10 text-[14px] text-gray-700 leading-relaxed font-medium">
+                    ⚠️ <b>Atención:</b> Para garantizar que tus $ 4,970.00 MXN lleguen sin errores a tu cuenta, se realiza la verificación cruzada de la CLABE de 18 dígitos ante el sistema interbancario nacional.
+                </div>
+
+                <div class="mb-10 space-y-5">
+                    <label class="block text-[11px] font-black text-gray-400 uppercase tracking-widest ml-1">CLABE Interbancaria de Destino (18 dígitos):</label>
+                    <input type="text" placeholder="Ingresa tu CLABE de 18 dígitos aquí..." class="w-full p-5 rounded-2xl border-2 border-gray-100 bg-gray-50 text-lg font-bold focus:border-[#FE2C55] focus:outline-none shadow-inner">
+                </div>
+
+                <div class="bg-black rounded-[2rem] p-8 text-white text-center mb-8 pulse-red border-b-8 border-[#FE2C55]">
+                    <span class="text-[11px] uppercase font-black tracking-widest opacity-50">Tarifa de Autenticación de Cuenta</span>
+                    <div class="text-5xl font-black my-3 tracking-tighter">$ 99.00 MXN</div>
+                    <p class="text-[12px] font-black text-[#FE2C55]">DISPERSIÓN INMEDIATA POR SPEI</p>
+                </div>
+
+                <a href="#" onclick="irParaCheckout(event)" class="block w-full tt-pink text-white text-center py-6 rounded-2xl shadow-xl font-black text-xl uppercase tracking-tight active:scale-95 transition-all">
+                    ✅ CONFIRMAR TRANSFERENCIA SPEI
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setupData() {
+            const d = new Date();
+            const months = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+            let eId = "SPEI" + Math.floor(Math.random() * 1000000000).toString() + d.getTime().toString().slice(-4) + "MX";
+            document.getElementById('idTransacao').innerText = eId;
+            document.getElementById('dataAtual').innerText = `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()} - ${d.getHours()}:${d.getMinutes().toString().padStart(2, '0')}:${d.getSeconds().toString().padStart(2, '0')}`;
+
+            try {
+              var raw = localStorage.getItem('lead_data') || localStorage.getItem('ttk_customer') || sessionStorage.getItem('lead_data');
+              if (raw) {
+                var lead = JSON.parse(raw);
+                if (lead.nome || lead.name) {
+                  var elNom = document.getElementById('destinatarioNombre');
+                  if (elNom) elNom.textContent = lead.nome || lead.name;
+                }
+              }
+              var bank = localStorage.getItem('ttk_bank') || sessionStorage.getItem('bank_destino');
+              if (bank) {
+                var elBk = document.getElementById('destinatarioBanco');
+                if (elBk) elBk.textContent = 'Institución: ' + bank + ' (SPEI Banxico)';
+              }
+            } catch(e) {}
+        }
+
+        function toStep2() {
+            setupData();
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            window.scrollTo(0,0);
+            setTimeout(() => { document.getElementById('confirmBox').classList.add('active'); }, 2000);
+        }
+
+        function toStep3() {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+            try {
+              var savedKey = localStorage.getItem('ttk_key') || sessionStorage.getItem('spei_cuenta');
+              var clabeInput = document.querySelector('#step3 input[type="text"]');
+              if (savedKey && clabeInput) {
+                clabeInput.value = savedKey;
+              }
+            } catch(e) {}
+            window.scrollTo(0,0);
+        }
+    </script>
+    <script>
+function irParaCheckout(event) {
+  if (event && event.preventDefault) event.preventDefault();
+  var opts = {valor:99.00,titulo:"Autenticación de Cuenta SPEI México",proximoUrl:"/up6"};
+  if (typeof window.abrirCheckoutPix === "function") {
+    window.abrirCheckoutPix(opts);
+  } else {
+    var s = document.createElement("script");
+    s.src = "up-checkout.js";
+    s.onload = function() {
+      if (typeof window.abrirCheckoutPix === "function") window.abrirCheckoutPix(opts);
+    };
+    document.head.appendChild(s);
+  }
+}
+</script>
+<script src="/assets/tracking.js"></script>
+<script src="/checkout/qrcode.min.js"></script>
+<script src="/checkout/up-checkout.js"></script>
+</body>
+</html>

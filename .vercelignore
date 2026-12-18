@@ -1,0 +1,19 @@
+node_modules
+.git
+.vercel
+*.bak
+
+# Variaveis de ambiente: configurar no painel da Vercel, nunca no deploy
+.env
+.env.*
+
+# Servidor de desenvolvimento local (nao deve ir para producao)
+server.js
+dev-server.js
+
+# Sobras do ripper / arquivos de teste
+_ripper-info.json
+up3/gerar-pix.json
+up3/verificar-pix9561.json
+up9/gerar-pix.json
+up9/verificar-pix9561.json

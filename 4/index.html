@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validación de Seguridad SPEI — TikTok México</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: hsl(0,0%,97%);
+  --card: hsl(0,0%,100%);
+  --fg: hsl(0,0%,8%);
+  --primary: hsl(346,97%,55%);
+  --muted: hsl(220,14%,92%);
+  --muted-fg: hsl(220,10%,45%);
+  --border: hsl(220,13%,89%);
+  --reward: hsl(142,71%,45%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--fg);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  -webkit-font-smoothing:antialiased;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 hsl(142 71% 45%/.45)}70%{box-shadow:0 0 0 14px hsl(142 71% 45%/0)}100%{box-shadow:0 0 0 0 hsl(142 71% 45%/0)}}
+@keyframes grad-shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes scan-anim{0%{width:0%}50%{width:70%}100%{width:100%}}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
+.fu{animation:fadeUp .35s ease both}
+.d1{animation-delay:.05s}.d2{animation-delay:.1s}.d3{animation-delay:.15s}
+
+/* TOP BAR */
+.top-bar{
+  width:100%;
+  max-width:520px;
+  background:linear-gradient(90deg,var(--primary),#ff0050,var(--primary));
+  background-size:200% 200%;
+  animation:grad-shift 4s ease infinite;
+  color:#fff;
+  text-align:center;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  padding:12px 16px;
+}
+
+/* CARD */
+.card{width:100%;max-width:520px;background:var(--card)}
+@media(min-width:560px){
+  .card{border-radius:1.5rem;margin:20px auto;box-shadow:0 25px 50px -12px rgb(0 0 0/.08)}
+}
+.inner{padding:24px 20px;display:flex;flex-direction:column;align-items:center}
+
+.logo-row{display:flex;align-items:center;gap:8px;margin:8px 0 20px;flex-shrink:0}
+
+/* TAXA */
+.icon-row{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.shield-ic{width:48px;height:48px;background:hsl(142 71% 45%/.1);border-radius:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.shield-ic svg{width:24px;height:24px}
+.page-title{font-size:20px;font-weight:900}
+.desc{color:var(--muted-fg);font-size:14px;text-align:center;max-width:390px;line-height:1.6;margin-bottom:12px}
+.desc strong{color:var(--fg);font-weight:900}
+.desc2{color:var(--muted-fg);font-size:12.5px;text-align:center;max-width:360px;line-height:1.55;margin-bottom:24px}
+.features{width:100%;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.feat{display:flex;align-items:center;gap:16px;padding:15px;background:hsl(220 14% 92%/.4);border:1px solid hsl(220 13% 89%/.3);border-radius:1.25rem;text-align:left;transition:all .18s}
+.feat-ic{width:40px;height:40px;background:hsl(346 97% 55%/.1);border-radius:.875rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.feat-ic svg{width:20px;height:20px;color:var(--primary)}
+.feat-title{font-size:13.5px;font-weight:800;margin-bottom:2px}
+.feat-desc{font-size:11.5px;color:var(--muted-fg);line-height:1.45}
+
+/* HEADER DO DETALHE */
+.hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;width:100%}
+.saldo-box{background:hsl(346 97% 55%/.1);border:1px solid hsl(346 97% 55%/.2);border-radius:1rem;padding:8px 16px;text-align:center}
+.saldo-lbl{font-size:9.5px;font-weight:700;color:var(--muted-fg);text-transform:uppercase;letter-spacing:.06em}
+.saldo-val{font-size:16.5px;font-weight:900;color:var(--primary);font-variant-numeric:tabular-nums}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin-bottom:18px;width:100%}
+
+/* CAIXA DE VERIFICAÇÃO AUTOMÁTICA */
+.verif-box{
+  width:100%;
+  background:#f8fafc;
+  border:1px solid #e2e8f0;
+  border-radius:1.25rem;
+  padding:20px;
+  margin-bottom:16px;
+  text-align:left;
+}
+.verif-title-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+.verif-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#16a34a;
+  animation:pulse-dot 1.2s infinite;
+}
+.verif-title{
+  font-size:13px;
+  font-weight:800;
+  color:#0f172a;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+}
+.scan-bar-track{
+  width:100%;
+  height:6px;
+  background:#e2e8f0;
+  border-radius:99px;
+  overflow:hidden;
+  margin-bottom:16px;
+}
+.scan-bar-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#16a34a,#22c55e);
+  border-radius:99px;
+  transition:width .4s ease;
+}
+.verif-step{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:12.5px;
+  color:#64748b;
+  margin-bottom:10px;
+  transition:all .3s ease;
+}
+.verif-step.done{
+  color:#0f172a;
+  font-weight:600;
+}
+.step-check{
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#e2e8f0;
+  color:#94a3b8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  font-weight:900;
+  flex-shrink:0;
+}
+.verif-step.done .step-check{
+  background:#dcfce7;
+  color:#16a34a;
+}
+
+/* COMPROVANTE OFICIAL MEXICANO */
+.spei-receipt{
+  width:100%;
+  background:#ffffff;
+  border:2px solid #bbf7d0;
+  border-radius:1.25rem;
+  padding:20px;
+  margin-bottom:16px;
+  box-shadow:0 12px 30px -10px rgba(22,163,74,0.15);
+  display:none;
+  animation:fadeUp .4s ease;
+}
+.receipt-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:#f0fdf4;
+  border:1px solid #bbf7d0;
+  color:#16a34a;
+  font-size:11px;
+  font-weight:800;
+  padding:4px 12px;
+  border-radius:99px;
+  margin-bottom:14px;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.receipt-amount-box{
+  text-align:center;
+  padding:14px 10px;
+  background:linear-gradient(180deg,#f0fdf4 0%,#ffffff 100%);
+  border-radius:1rem;
+  border:1px solid #dcfce7;
+  margin-bottom:16px;
+}
+.receipt-amount-lbl{
+  font-size:11.5px;
+  color:#64748b;
+  font-weight:700;
+  text-transform:uppercase;
+}
+.receipt-amount-val{
+  font-size:27px;
+  font-weight:900;
+  color:#16a34a;
+  margin:4px 0;
+  letter-spacing:-.02em;
+}
+.receipt-amount-sub{
+  font-size:11px;
+  color:#64748b;
+  font-weight:500;
+}
+.receipt-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+}
+.receipt-table tr{
+  border-bottom:1px solid #f1f5f9;
+}
+.receipt-table tr:last-child{
+  border-bottom:none;
+}
+.receipt-table td{
+  padding:8px 4px;
+}
+.receipt-table td:first-child{
+  color:#64748b;
+}
+.receipt-table td:last-child{
+  text-align:right;
+  font-weight:700;
+  color:#0f172a;
+}
+
+/* BOTÃO CTA */
+.cta{
+  width:100%;
+  background:linear-gradient(90deg,var(--primary),#ff0050);
+  color:#fff;
+  border:none;
+  border-radius:1rem;
+  padding:17px;
+  font-size:14.5px;
+  font-weight:900;
+  font-family:'Poppins',sans-serif;
+  letter-spacing:.03em;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  box-shadow:0 20px 25px -5px hsl(346 97% 55%/.3);
+  transition:all .2s;
+  margin-bottom:14px;
+}
+.cta.success-btn{
+  background:linear-gradient(90deg,#16a34a,#22c55e);
+  box-shadow:0 20px 25px -5px rgba(22,163,74,.4);
+  animation:pulse-ring 2s infinite;
+}
+.cta:active{transform:scale(.98)}
+.secure{font-size:11.5px;color:hsl(220 10% 45%/.7);padding-bottom:16px}
+
+/* Expiry timer */
+.expiry-bar{
+  width:100%;
+  background:hsl(346 97% 55%/.08);
+  border:1px solid hsl(346 97% 55%/.2);
+  border-radius:1rem;
+  padding:12px 16px;
+  margin-bottom:14px;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:700;
+  color:hsl(346,97%,45%);
+}
+.expiry-bar.show{display:flex}
+.expiry-dot{width:7px;height:7px;border-radius:50%;background:var(--primary);animation:pulse-dot 1.2s ease infinite;flex-shrink:0}
+
+/* Spinner */
+@keyframes spin{to{transform:rotate(360deg)}}
+.cta.loading{opacity:.75;cursor:not-allowed;pointer-events:none}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+
+#secao-taxa{display:flex;flex-direction:column;align-items:center;width:100%}
+#secao-verif{display:none;width:100%}
+</style>
+</head>
+<body>
+
+<div class="top-bar" id="top-bar">
+  <span id="top-bar-text">Verificación Oficial SPEI · Saldo Disponible de $ 4,970.00 MXN</span>
+</div>
+
+<div class="card">
+  <div class="inner">
+
+    <!-- Header com Logo oficial TikTok México -->
+    <div class="logo-row fu d1">
+      <svg xmlns="http://www.w3.org/2000/svg" width="96" height="28" viewBox="0 0 102 30" fill="none">
+        <path d="M9.49351 21.3496L9.59191 21.6274C9.57631 21.5956 9.54031 21.4984 9.49351 21.3496ZM4.92397 19.3739C5.09676 17.8817 5.68356 17.0459 6.78934 16.1891C8.37152 15.0287 10.3479 15.6851 10.3479 15.6851V11.7905C10.8284 11.7782 11.309 11.8081 11.7843 11.8799V16.8905C11.7843 16.8905 9.80851 16.2341 8.22633 17.3945C7.12114 18.2513 6.53315 19.0877 6.36095 20.5798C6.35555 21.391 6.50135 22.4506 7.17274 23.3668C7.00674 23.278 6.83754 23.1768 6.66515 23.0632C5.18616 22.027 4.91677 20.473 4.92397 19.3739ZM19.9448 4.59063C18.8564 3.34625 18.4448 2.08986 18.296 1.20728H19.6652C19.6652 1.20728 19.3922 3.52145 21.3818 5.79722L21.4094 5.82782C20.8731 5.47589 20.3814 5.06049 19.9448 4.59063Z" fill="#EE1D52"/>
+        <path d="M26.5405 8.11923V13.029C26.5405 13.029 24.7933 12.9582 23.5003 12.6144C21.6949 12.1344 20.5346 11.3988 20.5346 11.3988C20.5346 11.3988 19.733 10.8732 19.6682 10.8372V20.9801C19.6682 21.5441 19.52 22.954 19.0682 24.1306C18.4784 25.669 17.5682 26.6788 17.4008 26.8846C17.4008 26.8846 16.2938 28.2502 14.3408 29.1694C12.5805 29.9986 11.0349 29.9776 10.5729 29.9986C10.5729 29.9986 7.90112 30.109 5.49695 28.4782C4.97685 28.1194 4.49153 27.7126 4.04736 27.2632L4.05936 27.2716C6.46413 28.9024 9.1353 28.792 9.1353 28.792C9.5979 28.771 11.1435 28.792 12.9033 27.9628C14.855 27.0436 15.9632 25.678 15.9632 25.678C16.1288 25.4722 17.0432 24.4624 17.6306 22.9234C18.0812 21.7475 18.2306 20.3375 18.2306 19.7729V9.63061C18.2954 9.66721 19.097 10.1928 19.097 10.1928C19.097 10.1928 20.2574 10.9296 22.0627 11.4084C23.3563 11.7516 25.1029 11.823 25.1029 11.823V7.97583C25.7005 8.11563 26.2099 8.15403 26.5405 8.11923Z" fill="#EE1D52"/>
+        <path d="M25.1035 7.97568V11.8222C25.1035 11.8222 23.3569 11.7508 22.0633 11.4076C20.2579 10.9276 19.0976 10.1921 19.0976 10.1921C19.0976 10.1921 18.296 9.66646 18.2312 9.62986V19.7703C18.2312 20.3349 18.083 21.7449 17.6312 22.9209C17.0414 24.4599 16.1312 25.4697 15.9638 25.6755C15.9638 25.6755 14.8568 27.041 12.9038 27.9602C11.1441 28.7894 9.59848 28.7684 9.13588 28.7894C9.13588 28.7894 6.46472 28.8998 4.05995 27.269L4.04795 27.2606C3.7942 27.004 3.55522 26.7332 3.33216 26.4495C2.56477 25.4727 2.09437 24.3189 1.97617 23.9895C1.97582 23.9881 1.97582 23.9867 1.97617 23.9853C1.78538 23.4123 1.38578 22.0383 1.44038 20.7069C1.53698 18.3574 2.32897 16.9162 2.53837 16.5544C3.09319 15.5696 3.81468 14.6885 4.67074 13.9504C5.42572 13.3129 6.28189 12.8059 7.20391 12.4504C7.77883 12.2115 8.37791 12.0355 8.99069 11.9254C9.4389 11.8453 9.89266 11.8002 10.3479 11.7904V15.6826C10.3479 15.6826 8.37149 15.0262 6.78931 16.1866C5.68353 17.0434 5.09673 17.8792 4.92394 19.3713C4.91674 20.4705 5.18613 22.0245 6.66392 23.0619C6.83591 23.1759 7.00511 23.2771 7.17151 23.3655C7.42987 23.7144 7.74386 24.0185 8.1009 24.2655C9.54448 25.2189 10.7541 25.2855 12.3008 24.6663C13.3334 24.2577 14.1068 23.3247 14.4734 22.2903C14.6996 21.6447 14.6966 20.9943 14.6966 20.3229V1.20776H18.2966C18.4454 2.09035 18.857 3.34674 19.9454 4.59112C20.382 5.06098 20.8737 5.47638 21.4099 5.82831C21.5683 5.99931 22.3783 6.84409 23.4181 7.36369C23.9545 7.63179 24.52 7.83715 25.1035 7.97568Z" fill="black"/>
+      </svg>
+      <div style="font-size:14px;font-weight:800;color:var(--primary);">TikTok Rewards México 🇲🇽</div>
+    </div>
+
+    <!-- SECCIÓN 1: EXPLICACIÓN DE LA TARIFA ANTIFRAUDE -->
+    <div id="secao-taxa">
+      <div class="icon-row fu d2">
+        <div class="shield-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="page-title">Tarifa de Verificación Oficial TikTok</div>
+      </div>
+
+      <p class="desc fu d2">
+        Para transferir tu saldo de <strong id="saldo-taxa">$ 4,970.00 MXN</strong> a tu cuenta bancaria personal por SPEI, el sistema de seguridad de <strong>TikTok México</strong> solicita una <strong>tarifa única de verificación de $ 49.00 MXN</strong>.
+      </p>
+
+      <p class="desc2 fu d2">
+        🔒 <strong>100% Reembolsable:</strong> TikTok no se queda con este valor. Los $ 49.00 MXN son agregados y devueltos automáticamente en tu transferencia bancaria (Total a recibir: <strong>$ 5,019.00 MXN</strong>).
+      </p>
+
+      <div class="features fu d2">
+        <div class="feat">
+          <div class="feat-ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="feat-title">Protocolo de Confianza y Seguridad TikTok</div>
+            <div class="feat-desc">Autentica que eres el titular legítimo de la cuenta y previene retiros duplicados o fraudulentos mediante bots.</div>
+          </div>
+        </div>
+
+        <div class="feat">
+          <div class="feat-ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <div class="feat-title">Devolución Íntegra en tu Cuenta</div>
+            <div class="feat-desc">Los $ 49.00 MXN de la tarifa son acreditados y transferidos de regreso junto con todo tu saldo acumulado.</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="cta fu d3" id="btn-realizar">
+        <span>PAGAR TARIFA DE TIKTOK Y LIBERAR RETIRO</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+
+      <div class="secure fu d3">
+        🔒 Trámite oficial respaldado por TikTok Rewards México y la red SPEI de Banxico
+      </div>
+    </div>
+
+    <!-- SECCIÓN 2: VERIFICACIÓN AUTOMÁTICA Y COMPROBANTE OFICIAL DE DEPÓSITO -->
+    <div id="secao-verif">
+      <div class="hdr">
+        <div style="font-size:13px;font-weight:800;color:var(--primary);">TikTok Rewards México 🇲🇽</div>
+        <div class="saldo-box">
+          <div class="saldo-lbl">Saldo Acumulado</div>
+          <div class="saldo-val" id="saldo-verif">$ 4,970.00 MXN</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Caixa de Escaneo en Tiempo Real -->
+      <div class="verif-box" id="verifBox">
+        <div class="verif-title-row">
+          <div class="verif-dot"></div>
+          <div class="verif-title" id="verifStatusText">Conectando con Banco de México...</div>
+        </div>
+        <div class="scan-bar-track">
+          <div class="scan-bar-fill" id="scanFill"></div>
+        </div>
+        <div class="verif-step" id="step1">
+          <div class="step-check">1</div>
+          <span>Validando cuenta en <span id="vsl-banco-nome">tu banco</span></span>
+        </div>
+        <div class="verif-step" id="step2">
+          <div class="step-check">2</div>
+          <span>Verificando saldo acumulado de $ 4,970.00 MXN</span>
+        </div>
+        <div class="verif-step" id="step3">
+          <div class="step-check">3</div>
+          <span>Reembolso de tarifa anti-fraude (+ $ 49.00 MXN) autorizado</span>
+        </div>
+        <div class="verif-step" id="step4">
+          <div class="step-check">4</div>
+          <span>Comprobante Digital de Dispersión emitido en Banxico</span>
+        </div>
+      </div>
+
+      <!-- COMPROBANTE DIGITAL MEXICANO DE DEPÓSITO -->
+      <div class="spei-receipt" id="speiReceipt">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="receipt-badge">🇲🇽 SPEI · BANCO DE MÉXICO</div>
+          <span style="font-size:11px;font-weight:800;color:#16a34a;">● AUTORIZADO</span>
+        </div>
+
+        <div class="receipt-amount-box">
+          <div class="receipt-amount-lbl">Total a recibir en tu cuenta bancaria:</div>
+          <div class="receipt-amount-val" id="rec-total-val">+ $ 5,019.00 MXN</div>
+          <div class="receipt-amount-sub">$ 4,970.00 MXN (Encuesta) + $ 49.00 MXN (Tarifa Reembolsada)</div>
+        </div>
+
+        <table class="receipt-table">
+          <tr>
+            <td>Titular / Beneficiario:</td>
+            <td><span id="rec-nombre">Sofía Hernández</span></td>
+          </tr>
+          <tr>
+            <td>Banco Destino:</td>
+            <td><span id="rec-banco">BBVA México</span></td>
+          </tr>
+          <tr>
+            <td>Cuenta / CLABE:</td>
+            <td><span id="rec-cuenta">•••• 4892</span></td>
+          </tr>
+          <tr>
+            <td>Institución Emisora:</td>
+            <td>STP / TikTok Rewards México</td>
+          </tr>
+          <tr>
+            <td>Folio de Rastreo SPEI:</td>
+            <td><span id="rec-folio">20261126001402837492MX</span></td>
+          </tr>
+          <tr>
+            <td>Fecha y Hora:</td>
+            <td>Hoy (En tiempo real)</td>
+          </tr>
+          <tr>
+            <td>Estado de Dispersión:</td>
+            <td style="color:#16a34a;font-weight:800;">✓ Listo para Envío Inmediato</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="expiry-bar" id="expiry-bar">
+        <div class="expiry-dot"></div>
+        <span>El cupo de retiro expira en <strong id="expiry-time">04:59</strong></span>
+      </div>
+
+      <button class="cta" id="cta-btn" disabled style="opacity:0.5;cursor:not-allowed;">
+        VALIDANDO SEGURIDAD BANCARIA...
+      </button>
+
+      <div class="secure">
+        🔒 Trámite oficial respaldado por la red SPEI de Banco de México
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  var params  = new URLSearchParams(window.location.search);
+  var balance = parseFloat(params.get('total')) || 4970.00;
+  var totalComReembolso = balance + 49.00;
+  var fmt     = function(v){ return '$ ' + v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + ' MXN'; };
+
+  // Resgata dados preenchidos no Passo 3
+  var savedName  = params.get('name')  || localStorage.getItem('ttk_name')  || sessionStorage.getItem('spei_nombre') || 'Sofía Hernández';
+  var savedBank  = params.get('bank')  || localStorage.getItem('ttk_bank')  || sessionStorage.getItem('bank_destino') || 'BBVA México';
+  var savedKey   = params.get('key')   || localStorage.getItem('ttk_key')   || sessionStorage.getItem('spei_cuenta') || '4892';
+
+  // Nombres bonitos de bancos mexicanos
+  var bankMap = {
+    'bbva': 'BBVA México',
+    'nu': 'Nu México',
+    'banamex': 'Citibanamex',
+    'santander': 'Santander México',
+    'banorte': 'Banorte',
+    'azteca': 'Banco Azteca',
+    'heybanco': 'Hey Banco',
+    'mercadopago': 'Mercado Pago Wallet',
+    'hsbc': 'HSBC México',
+    'scotiabank': 'Scotiabank',
+    'otro': 'Banco con SPEI'
+  };
+  var displayBank = bankMap[savedBank.toLowerCase()] || savedBank;
+
+  // Mascara conta
+  var displayKey = savedKey.length > 4 ? ('•••• ' + savedKey.slice(-4)) : ('•••• ' + savedKey);
+
+  // Preenche valores na tela
+  document.getElementById('saldo-taxa').textContent = fmt(balance);
+  document.getElementById('saldo-verif').textContent = fmt(balance);
+  document.getElementById('top-bar-text').textContent = 'Validación Oficial SPEI · Saldo Disponible de ' + fmt(balance);
+  document.getElementById('rec-total-val').textContent = '+ ' + fmt(totalComReembolso);
+  document.getElementById('rec-nombre').textContent = savedName;
+  document.getElementById('rec-banco').textContent = displayBank;
+  document.getElementById('rec-cuenta').textContent = displayKey;
+  document.getElementById('vsl-banco-nome').textContent = displayBank;
+
+  // Gerador de Folio SPEI realista
+  var folio = '2026' + String(Date.now()).slice(-10) + 'MX';
+  document.getElementById('rec-folio').textContent = folio;
+
+  var secaoTaxa   = document.getElementById('secao-taxa');
+  var secaoVerif  = document.getElementById('secao-verif');
+  var btnRealizar = document.getElementById('btn-realizar');
+  var ctaBtn      = document.getElementById('cta-btn');
+  var scanFill    = document.getElementById('scanFill');
+  var verifStatus = document.getElementById('verifStatusText');
+  var expiryBar   = document.getElementById('expiry-bar');
+  var expiryTime  = document.getElementById('expiry-time');
+  var speiReceipt = document.getElementById('speiReceipt');
+
+  btnRealizar.addEventListener('click', function(){
+    btnRealizar.classList.add('loading');
+    btnRealizar.innerHTML = '<div class="spinner"></div> Conectando con Banxico...';
+
+    setTimeout(function(){
+      secaoTaxa.style.display = 'none';
+      secaoVerif.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Animação de escaneamento em 4 etapas (3.5 segundos)
+      scanFill.style.width = '25%';
+      document.getElementById('step1').classList.add('done');
+      document.getElementById('step1').querySelector('.step-check').textContent = '✓';
+
+      setTimeout(function(){
+        scanFill.style.width = '55%';
+        verifStatus.textContent = 'Validando cuenta en ' + displayBank + '...';
+        document.getElementById('step2').classList.add('done');
+        document.getElementById('step2').querySelector('.step-check').textContent = '✓';
+      }, 900);
+
+      setTimeout(function(){
+        scanFill.style.width = '85%';
+        verifStatus.textContent = 'Aprobando reembolso de tarifa (+ $ 49.00 MXN)...';
+        document.getElementById('step3').classList.add('done');
+        document.getElementById('step3').querySelector('.step-check').textContent = '✓';
+      }, 1900);
+
+      setTimeout(function(){
+        scanFill.style.width = '100%';
+        verifStatus.textContent = '✓ Dispersión autorizada por Banco de México';
+        document.getElementById('step4').classList.add('done');
+        document.getElementById('step4').querySelector('.step-check').textContent = '✓';
+
+        // Mostra o Comprovante Oficial
+        speiReceipt.style.display = 'block';
+        expiryBar.classList.add('show');
+
+        try {
+          if (typeof window.trackTikTokViewContent === 'function') {
+            window.trackTikTokViewContent('Comprobante SPEI México', totalComReembolso, 'MXN');
+          }
+        } catch(e) {}
+
+        // Ativa o botão de liberação em verde com pulse
+        ctaBtn.disabled = false;
+        ctaBtn.style.opacity = '1';
+        ctaBtn.style.cursor = 'pointer';
+        ctaBtn.classList.add('success-btn');
+        ctaBtn.innerHTML = 'CONTINUAR Y RECIBIR MI TRANSFERENCIA SPEI <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>';
+
+        // Inicia cronômetro de urgência de 5 minutos
+        var expSecs = 300;
+        setInterval(function(){
+          expSecs--;
+          if(expSecs <= 0){
+            expiryTime.textContent = '00:00';
+            return;
+          }
+          var m = String(Math.floor(expSecs/60)).padStart(2,'0');
+          var s = String(expSecs%60).padStart(2,'0');
+          expiryTime.textContent = m + ':' + s;
+        }, 1000);
+
+      }, 3000);
+
+    }, 500);
+  });
+
+  ctaBtn.addEventListener('click', function(){
+    if(ctaBtn.disabled) return;
+    var dest = new URL('../5/index.html', window.location.href);
+    params.forEach(function(v,k){ dest.searchParams.set(k,v); });
+    dest.searchParams.set('name', savedName);
+    dest.searchParams.set('bank', savedBank);
+    dest.searchParams.set('key', savedKey);
+    dest.searchParams.set('total', balance.toFixed(2));
+    window.location.href = dest.toString();
+  });
+
+})();
+</script>
+
+<script src="/assets/tracking.js"></script>
+</body>
+</html>

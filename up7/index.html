@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Rewards México - Reembolso 100% de Tarifas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+        body { font-family: 'Inter', sans-serif; letter-spacing: -0.02em; background-color: #f3f4f6; }
+        
+        details summary::-webkit-details-marker { display: none; }
+        
+        .btn-tiktok {
+            background-color: #FE2C55;
+            transition: all 0.2s ease;
+        }
+        .btn-tiktok:active { transform: scale(0.95); }
+
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10deg); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="text-[#161823]">
+
+    <div class="bg-black text-white text-center py-3 px-4 text-[11px] font-bold uppercase tracking-tight leading-tight w-full sticky top-0 z-50 shadow-lg">
+        ATENCIÓN: SI NO COMPLETA EL RETIRO HOY, LOS FONDOS SERÁN TRANSFERIDOS A LA TESORERÍA Y PERDERÁ EL 100% DE SUS SALDOS Y TARIFAS.
+    </div>
+
+    <div class="max-w-md mx-auto min-h-screen relative bg-white pb-10 shadow-2xl">
+        
+        <div class="flex justify-between items-center px-6 py-5 border-b border-gray-100">
+            <div class="flex flex-col">
+                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Saldo Base Pendiente</span>
+                <span class="text-3xl font-[900] text-[#161823] leading-none tracking-tighter">$ 4,970.00 MXN</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-rose-50 border border-rose-200 px-3 py-1 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-rose-600 animate-pulse"></span>
+                <span class="text-[10px] font-extrabold text-rose-700 uppercase">En Espera SPEI</span>
+            </div>
+        </div>
+
+        <div class="px-6 py-6">
+            <div class="text-center mb-6 fade-in">
+                <h1 class="text-2xl font-[900] text-slate-850 mb-3 leading-tight uppercase">
+                    ¡RECUPERA EL 100% DE LAS TARIFAS PAGADAS!
+                </h1>
+                
+                <div class="w-24 h-24 mx-auto my-4 bg-rose-50 rounded-full flex items-center justify-center border-2 border-rose-200 shadow-inner">
+                    <svg class="w-12 h-12 text-[#FE2C55]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                
+                <p class="text-xs font-bold text-[#FE2C55] bg-red-50 py-2 px-4 rounded-full inline-block border border-red-100">
+                    ⚠️ Transferencia en pausa por conciliación interbancaria Banxico
+                </p>
+            </div>
+
+            <div class="bg-gray-50 border border-gray-100 rounded-3xl p-5 mb-6">
+                <p class="text-[13px] text-gray-700 leading-relaxed mb-4">
+                    Su retiro fue autorizado, pero el protocolo del <b>Banco de México (Banxico)</b> requiere consolidar los conceptos de trámite para devolverlos íntegramente a su cuenta bancaria:
+                </p>
+                
+                <div class="space-y-2.5 text-[12px]">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Tarifa de Confirmación de Identidad</span>
+                        <span class="font-bold text-gray-800">$ 49.00 MXN</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Timbrado Fiscal y Línea SAT</span>
+                        <span class="font-bold text-gray-800">$ 89.00 MXN</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Dispersión Prioritaria SPEI</span>
+                        <span class="font-bold text-gray-800">$ 119.00 MXN</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Póliza de Protección Bancaria</span>
+                        <span class="font-bold text-gray-800">$ 139.00 MXN</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Ampliación Nivel Diamante</span>
+                        <span class="font-bold text-gray-800">$ 129.00 MXN</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Verificación de Titularidad CLABE</span>
+                        <span class="font-bold text-gray-800">$ 99.00 MXN</span>
+                    </div>
+                    <div class="h-[1px] bg-gray-200 w-full my-2"></div>
+                    <div class="flex justify-between text-[14px]">
+                        <span class="font-black uppercase text-gray-500 text-[10px] tracking-wider mt-1">Total de tarifas a reembolsar:</span>
+                        <span class="font-black text-[#FE2C55]">$ 624.00 MXN</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-2 border-black rounded-3xl p-5 bg-white shadow-[6px_6px_0px_0px_rgba(254,44,85,1)] mb-6">
+                <div class="text-center">
+                    <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Monto Total a Recibir en Cuenta:</span>
+                    <div class="text-4xl font-[900] text-gray-900 my-2 tracking-tighter">$ 4,099.00 MXN</div>
+                    <p class="text-[10px] font-bold text-[#25F4EE] bg-black inline-block px-3 py-1 rounded-full uppercase leading-tight">
+                        Saldo ($4,970) + Tarifas Devueltas ($624)
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-amber-300 rounded-2xl p-5 border-2 border-black mb-6 text-center">
+                <p class="text-[13px] font-extrabold text-black leading-tight">
+                    Para consolidar y enviar el reembolso completo ($ 4,099.00 MXN), el sistema bancario requiere únicamente el timbrado de reintegro unificado por $ 79.00 MXN. Al liquidarlo, el total se deposita en una sola emisión vía SPEI.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <button onclick="irParaCheckout(event)" class="btn-tiktok block w-full text-white text-center py-5 rounded-2xl shadow-xl transition-all active:scale-95 border-none cursor-pointer">
+                    <span class="block font-black text-lg uppercase leading-none tracking-tight">¡RECUPERAR MIS TARIFAS Y SALDO!</span>
+                </button>
+            </div>
+
+            <div class="mt-6 border-t border-gray-100 pt-5 text-center">
+                <p class="text-[11px] text-gray-500 font-medium px-2 leading-relaxed">
+                    Operación respaldada por la infraestructura de pagos SPEI del Banco de México y el Sistema de Transferencias y Pagos (STP).
+                </p>
+            </div>
+
+            <div class="mt-8 space-y-3 text-left">
+                <h3 class="text-base font-[900] mb-3 px-1 text-gray-900">Preguntas Frecuentes:</h3>
+                
+                <details class="group bg-white rounded-2xl border border-gray-200">
+                    <summary class="flex justify-between items-center p-4 cursor-pointer font-bold text-xs">
+                        – ¿Por qué se devuelven las tarifas?
+                        <span class="text-[#FE2C55] group-open:rotate-45 transition-transform text-lg">+</span>
+                    </summary>
+                    <div class="px-4 pb-4 text-[12px] text-gray-500 leading-relaxed">
+                        TikTok Rewards México garantiza que todas las cuotas administrativas de verificación son 100% reembolsables una vez concluido el proceso formal de validación bancaria.
+                    </div>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-gray-200">
+                    <summary class="flex justify-between items-center p-4 cursor-pointer font-bold text-xs">
+                        – ¿Qué ocurre si no liquidas este timbre?
+                        <span class="text-[#FE2C55] group-open:rotate-45 transition-transform text-lg">+</span>
+                    </summary>
+                    <div class="px-4 pb-4 text-[12px] text-gray-500 leading-relaxed">
+                        La orden de dispersión expira a las 23:59 hrs del día de hoy y los fondos retenidos se reintegran a la reserva corporativa sin posibilidad de reclamo.
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <footer class="py-8 text-center text-[10px] text-gray-400 font-bold uppercase tracking-[0.25em]">
+            TikTok Financial Services México © 2026
+        </footer>
+    </div>
+
+    <script>
+    function irParaCheckout(event) {
+      if (event && event.preventDefault) event.preventDefault();
+      var opts = {
+        valor: 79.00,
+        titulo: "Reembolso Total de Tarifas",
+        proximoUrl: "/up8"
+      };
+      if (typeof window.abrirCheckoutSpei === "function") {
+        window.abrirCheckoutSpei(opts);
+      } else if (typeof window.abrirCheckoutPix === "function") {
+        window.abrirCheckoutPix(opts);
+      } else {
+        var s = document.createElement("script");
+        s.src = "/checkout/up-checkout.js";
+        s.onload = function() {
+          if (typeof window.abrirCheckoutSpei === "function") {
+            window.abrirCheckoutSpei(opts);
+          } else if (typeof window.abrirCheckoutPix === "function") {
+            window.abrirCheckoutPix(opts);
+          }
+        };
+        document.head.appendChild(s);
+      }
+    }
+    </script>
+    <script src="/assets/tracking.js"></script>
+    <script src="/checkout/qrcode.min.js"></script>
+    <script src="/checkout/up-checkout.js"></script>
+</body>
+</html>

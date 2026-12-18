@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cocina Tradicional Mexicana — Recetas Caseras y Sabores Auténticos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary: #c2410c;
+  --primary-hover: #9a3412;
+  --accent: #f59e0b;
+  --bg: #fcfbf9;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+header{
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  padding:16px 24px;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+.header-wrap{
+  max-width:1080px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.site-brand{
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  font-weight:800;
+  color:var(--primary);
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.site-brand span{
+  color:var(--text);
+  font-weight:600;
+}
+nav a{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:13.5px;
+  font-weight:500;
+  margin-left:20px;
+  transition:color .2s;
+}
+nav a:hover{color:var(--primary)}
+
+.hero-banner{
+  background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.6)),url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=1200&q=80') center/cover;
+  color:#fff;
+  padding:80px 24px 60px;
+  text-align:center;
+}
+.hero-content{
+  max-width:760px;
+  margin:0 auto;
+}
+.category-badge{
+  display:inline-block;
+  background:var(--accent);
+  color:#fff;
+  font-size:11.5px;
+  font-weight:700;
+  padding:5px 14px;
+  border-radius:99px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin-bottom:16px;
+}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+  line-height:1.25;
+  margin-bottom:14px;
+  font-weight:800;
+}
+@media(min-width:768px){.hero-title{font-size:46px}}
+.hero-meta{
+  font-size:13px;
+  opacity:.9;
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.main-container{
+  max-width:920px;
+  margin:40px auto;
+  padding:0 20px;
+}
+.recipe-summary{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:24px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:16px;
+  text-align:center;
+  margin-bottom:36px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.03);
+}
+.summary-item .label{
+  font-size:11.5px;
+  color:var(--muted);
+  text-transform:uppercase;
+  font-weight:600;
+  letter-spacing:.05em;
+}
+.summary-item .value{
+  font-size:17px;
+  font-weight:700;
+  color:var(--text);
+  margin-top:2px;
+}
+
+.recipe-section{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:32px;
+  margin-bottom:32px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.03);
+}
+.section-heading{
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  font-weight:800;
+  color:var(--primary);
+  margin-bottom:18px;
+  padding-bottom:10px;
+  border-bottom:2px solid #fef3c7;
+}
+
+.ingredients-list{
+  list-style:none;
+}
+.ingredients-list li{
+  padding:10px 0;
+  border-bottom:1px dashed #f3f4f6;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:14.5px;
+}
+.ingredients-list li::before{
+  content:'✓';
+  color:var(--primary);
+  font-weight:bold;
+}
+
+.steps-list{
+  list-style:none;
+  counter-reset:step-counter;
+}
+.steps-list li{
+  position:relative;
+  padding-left:46px;
+  margin-bottom:24px;
+  font-size:14.5px;
+  color:#374151;
+}
+.steps-list li::before{
+  counter-increment:step-counter;
+  content:counter(step-counter);
+  position:absolute;
+  left:0;
+  top:0;
+  width:32px;
+  height:32px;
+  background:var(--primary);
+  color:#fff;
+  font-weight:700;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+}
+
+.chef-tip{
+  background:#fffbeb;
+  border-left:4px solid var(--accent);
+  padding:18px 22px;
+  border-radius:0 12px 12px 0;
+  margin:28px 0;
+  font-size:14px;
+  color:#92400e;
+}
+.chef-tip strong{color:#78350f}
+
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+  margin-top:24px;
+}
+.rec-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  transition:transform .2s;
+  box-shadow:0 4px 15px rgba(0,0,0,0.03);
+}
+.rec-card:hover{transform:translateY(-4px)}
+.rec-img{
+  height:160px;
+  width:100%;
+  object-fit:cover;
+}
+.rec-body{
+  padding:18px;
+}
+.rec-tag{
+  font-size:10.5px;
+  font-weight:700;
+  color:var(--primary);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+.rec-title{
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+  font-weight:700;
+  margin:4px 0 8px;
+  color:var(--text);
+}
+.rec-desc{
+  font-size:12.5px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+footer{
+  background:#111827;
+  color:#9ca3af;
+  padding:40px 24px;
+  text-align:center;
+  font-size:13px;
+  margin-top:60px;
+}
+footer a{color:#e5e7eb;text-decoration:none;margin:0 10px}
+footer a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-wrap">
+    <a href="#" class="site-brand">Sabores de <span>México</span> 🇲🇽</a>
+    <nav>
+      <a href="#receta">Receta Principal</a>
+      <a href="#ingredientes">Ingredientes</a>
+      <a href="#pasos">Preparación</a>
+      <a href="#otras">Más Recetas</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero-banner" id="receta">
+  <div class="hero-content">
+    <span class="category-badge">Platillo Típico Tradicional</span>
+    <h1 class="hero-title">Tacos de Birria de Res Estilo Jalisco con Consomé Casero</h1>
+    <div class="hero-meta">
+      <span>⏱️ Tiempo total: 2h 30m</span>
+      <span>🍽️ Rinde: 6 porciones</span>
+      <span>🔥 Dificultad: Intermedia</span>
+      <span>📍 Jalisco, México</span>
+    </div>
+  </div>
+</div>
+
+<main class="main-container">
+
+  <div class="recipe-summary">
+    <div class="summary-item">
+      <div class="label">Preparación</div>
+      <div class="value">30 mins</div>
+    </div>
+    <div class="summary-item">
+      <div class="label">Cocción</div>
+      <div class="value">2 horas</div>
+    </div>
+    <div class="summary-item">
+      <div class="label">Porciones</div>
+      <div class="value">6 personas</div>
+    </div>
+    <div class="summary-item">
+      <div class="label">Calorías</div>
+      <div class="value">420 kcal</div>
+    </div>
+  </div>
+
+  <article class="recipe-section" id="ingredientes">
+    <h2 class="section-heading">Ingredientes Principales</h2>
+    <ul class="ingredients-list">
+      <li>1.5 kg de carne de res (combinación de costilla y falda para un caldo con sustancia)</li>
+      <li>4 chiles guajillo secos, desvenados y sin semillas</li>
+      <li>2 chiles anchos limpios</li>
+      <li>1 chile chipotle seco (opcional para dar un toque ahumado)</li>
+      <li>4 jitomates medianos maduros asados</li>
+      <li>1/2 cebolla blanca asada</li>
+      <li>4 dientes de ajo pelados</li>
+      <li>1 cucharada de vinagre de manzana</li>
+      <li>1 rama de canela pequeña</li>
+      <li>1 cucharadita de comino entero molido</li>
+      <li>1 cucharadita de orégano mexicano seco</li>
+      <li>3 clavos de olor y 2 hojas de laurel secas</li>
+      <li>Tortillas de maíz recién hechas, queso Oaxaca o asadero rallado</li>
+      <li>Cilantro fresco picado, cebolla picada y limones para acompañar</li>
+    </ul>
+
+    <div class="chef-tip">
+      <strong>💡 Consejo del Chef:</strong> Para lograr ese dorado crujiente en las quesabirrias, sumerge ligeramente la tortilla de maíz en la grasa superior del consomé antes de colocarla en el comal bien caliente.
+    </div>
+  </article>
+
+  <article class="recipe-section" id="pasos">
+    <h2 class="section-heading">Paso a Paso de la Preparación</h2>
+    <ol class="steps-list">
+      <li>
+        <strong>Tostar y rehidratar los chiles:</strong> En un comal a fuego medio-bajo, pasa los chiles guajillo y ancho unos 20 segundos por lado cuidando que no se quemen. Pásalos a una olla pequeña con agua caliente y déjalos reposar durante 15 minutos para que se suavicen.
+      </li>
+      <li>
+        <strong>Preparar el adobo:</strong> En el vaso de la licuadora coloca los chiles rehidratados, jitomates asados, cebolla, ajos, vinagre, canela, comino, orégano, clavos y una taza del agua de cocción de los chiles. Muele a velocidad alta hasta obtener una salsa homogénea y bien tersa.
+      </li>
+      <li>
+        <strong>Marinar y sellar la carne:</strong> Corta la carne en trozos medianos, sazónala con suficiente sal gruesa y pimienta recién molida. En una olla de fondo grueso (o cazuela de barro), sella los trozos de carne con un poco de manteca o aceite hasta que tomen un tono dorado.
+      </li>
+      <li>
+        <strong>Cocinar a fuego lento:</strong> Vierte el adobo colado sobre la carne, añade las hojas de laurel y cubre con agua o caldo de res. Tapa y cocina a fuego bajo durante 2 horas (o 50 minutos en olla de presión) hasta que la carne esté tan suave que se deshebre con un tenedor.
+      </li>
+      <li>
+        <strong>Armar las quesabirrias:</strong> Retira la carne y deshébrala finamente. Pasa las tortillas por la grasa del caldo, colócalas en el comal, añade queso Oaxaca, una generosa porción de carne deshebrada, dobla y dora por ambos lados hasta que el queso gratine.
+      </li>
+      <li>
+        <strong>Servir el consomé:</strong> Sirve el caldo bien caliente en un tazón hondo acompañado de cebolla picada, cilantro, jugo de limón y un toque de salsa picante casera.
+      </li>
+    </ol>
+  </article>
+
+  <section class="recipe-section" id="otras">
+    <h2 class="section-heading">Más Recetas Populares de la Cocina Mexicana</h2>
+    <div class="cards-grid">
+      <div class="rec-card">
+        <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=600&q=80" alt="Guacamole" class="rec-img">
+        <div class="rec-body">
+          <span class="rec-tag">Botanas & Entradas</span>
+          <h3 class="rec-title">Guacamole Tradicional en Molcajete</h3>
+          <p class="rec-desc">Con aguacate Hass en su punto, chile serrano, jitomate, cebolla morada y totopos de maíz recién fritos.</p>
+        </div>
+      </div>
+      <div class="rec-card">
+        <img src="https://images.unsplash.com/photo-1534352956036-cd81e27dd615?auto=format&fit=crop&w=600&q=80" alt="Enchiladas" class="rec-img">
+        <div class="rec-body">
+          <span class="rec-tag">Platos Fuertes</span>
+          <h3 class="rec-title">Enchiladas Verdes Suizas Gratinadas</h3>
+          <p class="rec-desc">Rellenas de pollo deshebrado, bañadas en salsa verde de tomatillo con crema ácida y queso manchego derretido.</p>
+        </div>
+      </div>
+      <div class="rec-card">
+        <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=600&q=80" alt="Churros" class="rec-img">
+        <div class="rec-body">
+          <span class="rec-tag">Postres</span>
+          <h3 class="rec-title">Churros Caseros con Azúcar y Canela</h3>
+          <p class="rec-desc">Crujientes por fuera y tiernos por dentro, acompañados de salsa de chocolate caliente o cajeta de Celaya.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Cocina Tradicional Mexicana — Sabores, Historia y Recetas Auténticas.</p>
+  <p style="margin-top:8px;">
+    <a href="#">Aviso de Privacidad</a> · 
+    <a href="#">Términos de Uso</a> · 
+    <a href="#">Contacto Editorial</a> · 
+    <a href="#">Blog Gastronómico</a>
+  </p>
+</footer>
+
+</body>
+</html>

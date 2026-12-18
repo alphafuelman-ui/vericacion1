@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuesta de Recompensas TikTok México</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:hsl(0,0%,97%);--card:hsl(0,0%,100%);--fg:hsl(0,0%,8%);--primary:hsl(346,97%,55%);--muted:hsl(220,14%,92%);--muted-fg:hsl(220,10%,45%);--border:hsl(220,13%,89%);--reward:hsl(142,71%,45%)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;display:flex;flex-direction:column;align-items:center;-webkit-font-smoothing:antialiased}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-20px)}}
+@keyframes modal-in{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes toast-in{from{transform:translateX(130%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes toast-out{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(130%)}}
+@keyframes pulse-balance{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+/* Header */
+.header{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.logo-row{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.logo-row svg{display:block;flex-shrink:0}
+.h-right{display:flex;align-items:center;gap:8px}
+.saldo-badge{background:hsl(346 97% 55%/.12);border-radius:9999px;padding:7px 14px;display:flex;align-items:center;gap:5px}
+.saldo-prefix{font-size:11px;font-weight:800;color:var(--primary)}
+.saldo-val{font-size:14.5px;font-weight:900;color:var(--fg);font-variant-numeric:tabular-nums}
+
+/* Sacar btn — aparece al final */
+.sacar-btn{background:var(--primary);color:#fff;border:none;border-radius:9999px;padding:8px 18px;font-size:12px;font-weight:800;font-family:'Poppins',sans-serif;cursor:pointer;letter-spacing:.04em;transition:transform .15s;display:none}
+.sacar-btn.visible{display:block}
+.sacar-btn:active{transform:scale(.95)}
+
+/* Progress bar */
+.prog-bar{width:100%;max-width:520px;height:4px;background:var(--muted)}
+.prog-fill{height:100%;background:var(--primary);transition:width .4s ease;border-radius:0 9999px 9999px 0}
+
+/* Card */
+.card{width:100%;max-width:520px;background:var(--card);flex:1;display:flex;flex-direction:column;min-height:calc(100vh - 57px)}
+@media(min-width:560px){.card{border-radius:0 0 1.5rem 1.5rem;box-shadow:0 8px 48px rgb(0 0 0/.06)}}
+
+.q-meta{padding:16px 20px 4px;display:flex;justify-content:space-between;align-items:center}
+.q-label{font-size:11px;font-weight:700;color:var(--muted-fg);text-transform:uppercase;letter-spacing:.06em}
+.dots{display:flex;gap:4px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);transition:all .3s}
+.dot.done{background:var(--primary)}
+.dot.active{background:var(--primary);transform:scale(1.3);box-shadow:0 0 0 3px hsl(346 97% 55%/.2)}
+
+.q-body{flex:1;display:flex;flex-direction:column;padding:8px 20px 20px;animation:slideIn .25s ease}
+.q-body.out{animation:slideOut .2s ease forwards}
+.q-text{font-size:19px;font-weight:800;text-align:left;line-height:1.35;margin:14px 0 18px}
+
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.opt{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-radius:1rem;border:2px solid var(--border);cursor:pointer;transition:all .18s;background:var(--card);text-align:left;width:100%;font-family:'Poppins',sans-serif}
+.opt:hover{border-color:hsl(346 97% 55%/.3);background:hsl(346 97% 55%/.04)}
+.opt.sel{border-color:var(--primary);background:hsl(346 97% 55%/.06);box-shadow:0 4px 16px hsl(346 97% 55%/.1)}
+.opt-l{display:flex;align-items:center;gap:12px}
+.opt-emoji{font-size:22px}
+.opt-text{font-size:14px;font-weight:500;color:var(--fg)}
+.opt.sel .opt-text{color:var(--fg);font-weight:700}
+.radio{width:20px;height:20px;border-radius:50%;border:2px solid hsl(220 10% 45%/.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s}
+.opt.sel .radio{background:var(--primary);border-color:var(--primary)}
+.radio-dot{width:7px;height:7px;border-radius:50%;background:#fff;opacity:0;transition:opacity .18s}
+.opt.sel .radio-dot{opacity:1}
+
+.continue-btn{width:100%;background:var(--muted);color:var(--muted-fg);border:none;border-radius:1rem;padding:16px;font-size:15px;font-weight:700;font-family:'Poppins',sans-serif;cursor:not-allowed;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;margin-top:auto}
+.continue-btn.active{background:var(--primary);color:#fff;cursor:pointer;box-shadow:0 20px 25px -5px hsl(346 97% 55%/.25)}
+.continue-btn.active:active{transform:scale(.97)}
+
+/* Bonus line */
+.bonus-line{text-align:center;font-size:13px;font-weight:700;color:var(--reward);margin-top:14px;display:none;align-items:center;justify-content:center;gap:6px}
+.bonus-line.show{display:flex}
+
+.footer-terms{padding:12px 20px;text-align:center;font-size:10px;color:var(--muted-fg);border-top:1px solid hsl(220 13% 89%/.5);background:hsl(220 14% 92%/.1)}
+.footer-terms a{color:var(--primary)}
+
+/* Modals */
+.overlay{position:fixed;inset:0;background:hsl(0 0% 8%/.45);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center}
+.overlay.on{display:flex}
+.modal{background:var(--card);border-radius:1.5rem;padding:28px 24px 24px;width:90%;max-width:380px;text-align:center;animation:modal-in .3s ease;box-shadow:0 25px 50px -12px rgb(0 0 0/.25)}
+.m-icon{font-size:42px;margin-bottom:8px}
+.m-title{font-size:18px;font-weight:800;color:var(--reward);margin-bottom:4px}
+.m-sub{font-size:12px;color:var(--muted-fg)}
+.m-amount{font-size:36px;font-weight:900;color:var(--fg);margin:8px 0;letter-spacing:-1px}
+.m-total{font-size:13px;color:var(--muted-fg);margin-bottom:6px}
+.m-total strong{color:var(--fg)}
+.m-note{font-size:11.5px;color:var(--muted-fg);margin-bottom:20px}
+.m-btn{width:100%;background:var(--primary);color:#fff;border:none;border-radius:1rem;padding:15px;font-size:14px;font-weight:800;font-family:'Poppins',sans-serif;cursor:pointer;transition:transform .15s;box-shadow:0 12px 24px -6px hsl(346 97% 55%/.3)}
+.m-btn:active{transform:scale(.97)}
+
+/* Final modal */
+.final-ov{position:fixed;inset:0;background:hsl(0 0% 8%/.55);backdrop-filter:blur(6px);z-index:100;display:none;align-items:center;justify-content:center}
+.final-ov.on{display:flex}
+.final-m{background:var(--card);border-radius:1.75rem;padding:32px 24px 28px;width:90%;max-width:400px;text-align:center;animation:modal-in .35s ease;box-shadow:0 25px 50px -12px rgb(0 0 0/.3)}
+.f-trophy{font-size:52px;margin-bottom:10px}
+.f-label{font-size:12px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.f-title{font-size:16px;font-weight:800;margin-bottom:4px}
+.f-amount{font-size:42px;font-weight:900;color:var(--fg);margin:8px 0 16px;letter-spacing:-1px}
+.f-note{font-size:12px;color:var(--muted-fg);margin-bottom:24px;line-height:1.5}
+.f-btn{width:100%;background:var(--primary);color:#fff;border:none;border-radius:1rem;padding:17px;font-size:15px;font-weight:800;font-family:'Poppins',sans-serif;cursor:pointer;transition:transform .15s;box-shadow:0 20px 25px -5px hsl(346 97% 55%/.3)}
+.f-btn:active{transform:scale(.97)}
+
+/* Block modal */
+.block-ov{position:fixed;inset:0;background:hsl(0 0% 8%/.4);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center}
+.block-ov.on{display:flex}
+.block-m{background:var(--card);border-radius:1.25rem;padding:24px 20px 20px;width:85%;max-width:340px;text-align:center;animation:modal-in .25s ease}
+.block-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:800;font-size:15px}
+.block-x{background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted-fg)}
+.block-bd p{font-size:13px;color:var(--muted-fg);line-height:1.5;margin-bottom:16px}
+.block-ok{width:100%;background:var(--muted);color:var(--fg);border:none;border-radius:.875rem;padding:12px;font-size:13px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer}
+
+/* Toast */
+.toast-wrap{position:fixed;top:68px;right:16px;z-index:50;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:300px}
+.notif{background:var(--card);border-radius:1rem;padding:10px 14px;box-shadow:0 8px 30px rgb(0 0 0/.12);border:1px solid var(--border);animation:toast-in .3s ease;pointer-events:all}
+.notif.out{animation:toast-out .3s ease forwards}
+.notif-in{display:flex;align-items:center;gap:10px}
+.notif-ic{font-size:18px;flex-shrink:0}
+.notif-title{font-size:11px;font-weight:800;color:var(--reward)}
+.notif-text{font-size:10px;color:var(--muted-fg);margin-top:2px;line-height:1.4}
+
+.pulse{animation:pulse-balance .4s ease}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:999;display:none}
+
+.continue-btn.processing{background:hsl(346 97% 55%/.7);color:#fff;cursor:not-allowed;pointer-events:none}
+.processing-dots{display:inline-flex;gap:3px;margin-left:6px}
+.processing-dots span{width:5px;height:5px;border-radius:50%;background:#fff;animation:dotpulse 1s ease-in-out infinite}
+.processing-dots span:nth-child(2){animation-delay:.2s}
+.processing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes dotpulse{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-row">
+    <svg xmlns="http://www.w3.org/2000/svg" width="102" height="30" viewBox="0 0 102 30" fill="none"><path d="M9.49351 21.3496L9.59191 21.6274C9.57631 21.5956 9.54031 21.4984 9.49351 21.3496ZM4.92397 19.3739C5.09676 17.8817 5.68356 17.0459 6.78934 16.1891C8.37152 15.0287 10.3479 15.6851 10.3479 15.6851V11.7905C10.8284 11.7782 11.309 11.8081 11.7843 11.8799V16.8905C11.7843 16.8905 9.80851 16.2341 8.22633 17.3945C7.12114 18.2513 6.53315 19.0877 6.36095 20.5798C6.35555 21.391 6.50135 22.4506 7.17274 23.3668C7.00674 23.278 6.83754 23.1768 6.66515 23.0632C5.18616 22.027 4.91677 20.473 4.92397 19.3739ZM19.9448 4.59063C18.8564 3.34625 18.4448 2.08986 18.296 1.20728H19.6652C19.6652 1.20728 19.3922 3.52145 21.3818 5.79722L21.4094 5.82782C20.8731 5.47589 20.3814 5.06049 19.9448 4.59063Z" fill="#EE1D52"/><path d="M26.5405 8.11923V13.029C26.5405 13.029 24.7933 12.9582 23.5003 12.6144C21.6949 12.1344 20.5346 11.3988 20.5346 11.3988C20.5346 11.3988 19.733 10.8732 19.6682 10.8372V20.9801C19.6682 21.5441 19.52 22.954 19.0682 24.1306C18.4784 25.669 17.5682 26.6788 17.4008 26.8846C17.4008 26.8846 16.2938 28.2502 14.3408 29.1694C12.5805 29.9986 11.0349 29.9776 10.5729 29.9986C10.5729 29.9986 7.90112 30.109 5.49695 28.4782C4.97685 28.1194 4.49153 27.7126 4.04736 27.2632L4.05936 27.2716C6.46413 28.9024 9.1353 28.792 9.1353 28.792C9.5979 28.771 11.1435 28.792 12.9033 27.9628C14.855 27.0436 15.9632 25.678 15.9632 25.678C16.1288 25.4722 17.0432 24.4624 17.6306 22.9234C18.0812 21.7475 18.2306 20.3375 18.2306 19.7729V9.63061C18.2954 9.66721 19.097 10.1928 19.097 10.1928C19.097 10.1928 20.2574 10.9296 22.0627 11.4084C23.3563 11.7516 25.1029 11.823 25.1029 11.823V7.97583C25.7005 8.11563 26.2099 8.15403 26.5405 8.11923Z" fill="#EE1D52"/><path d="M25.1035 7.97568V11.8222C25.1035 11.8222 23.3569 11.7508 22.0633 11.4076C20.2579 10.9276 19.0976 10.1921 19.0976 10.1921C19.0976 10.1921 18.296 9.66646 18.2312 9.62986V19.7703C18.2312 20.3349 18.083 21.7449 17.6312 22.9209C17.0414 24.4599 16.1312 25.4697 15.9638 25.6755C15.9638 25.6755 14.8568 27.041 12.9038 27.9602C11.1441 28.7894 9.59848 28.7684 9.13588 28.7894C9.13588 28.7894 6.46472 28.8998 4.05995 27.269L4.04795 27.2606C3.7942 27.004 3.55522 26.7332 3.33216 26.4495C2.56477 25.4727 2.09437 24.3189 1.97617 23.9895C1.97582 23.9881 1.97582 23.9867 1.97617 23.9853C1.78538 23.4123 1.38578 22.0383 1.44038 20.7069C1.53698 18.3574 2.32897 16.9162 2.53837 16.5544C3.09319 15.5696 3.81468 14.6885 4.67074 13.9504C5.42572 13.3129 6.28189 12.8059 7.20391 12.4504C7.77883 12.2115 8.37791 12.0355 8.99069 11.9254C9.4389 11.8453 9.89266 11.8002 10.3479 11.7904V15.6826C10.3479 15.6826 8.37149 15.0262 6.78931 16.1866C5.68353 17.0434 5.09673 17.8792 4.92394 19.3713C4.91674 20.4705 5.18613 22.0245 6.66392 23.0619C6.83591 23.1759 7.00511 23.2771 7.17151 23.3655C7.42987 23.7144 7.74386 24.0185 8.1009 24.2655C9.54448 25.2189 10.7541 25.2855 12.3008 24.6663C13.3334 24.2577 14.1068 23.3247 14.4734 22.2903C14.6996 21.6447 14.6966 20.9943 14.6966 20.3229V1.20776H18.2966C18.4454 2.09035 18.857 3.34674 19.9454 4.59112C20.382 5.06098 20.8737 5.47638 21.4099 5.82831C21.5683 5.99931 22.3783 6.84409 23.4181 7.36369C23.9545 7.63179 24.52 7.83715 25.1035 7.97568Z" fill="black"/></svg>
+  </div>
+  <div class="h-right">
+    <div class="saldo-badge">
+      <span class="saldo-prefix">$</span>
+      <span class="saldo-val" id="balance">0.00</span>
+    </div>
+    <button class="sacar-btn" id="sacar-btn" onclick="showBlock()">RETIRAR</button>
+  </div>
+</div>
+<div class="prog-bar"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+
+<div class="card">
+  <div class="q-meta">
+    <span class="q-label" id="q-label">Pregunta 1 de 11</span>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="q-body" id="q-body">
+    <h2 class="q-text" id="q-text"></h2>
+    <div class="options" id="options"></div>
+    <button class="continue-btn" id="cont-btn" onclick="confirmAnswer()">
+      Siguiente
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <div class="bonus-line" id="bonus-line">🎁 ¡Bono sorpresa disponible en la última pregunta!</div>
+  </div>
+  <div class="footer-terms">
+    Al participar en el programa de recompensas, aceptas nuestros
+    <a href="#">Términos</a> y <a href="#">Condiciones</a> en México.
+  </div>
+</div>
+
+<!-- Reward modal -->
+<div class="overlay" id="rew-ov">
+  <div class="modal">
+    <div class="m-icon">🎁</div>
+    <div class="m-title">¡Nueva bonificación acumulada!</div>
+    <div class="m-sub">Has ganado</div>
+    <div class="m-amount" id="rew-amt">$ 0.00 MXN</div>
+    <div class="m-total">Saldo total: <strong id="rew-total">$ 0.00 MXN</strong></div>
+    <div class="m-note" id="rew-note">Continúa respondiendo para aumentar tu saldo disponible</div>
+    <button class="m-btn" id="rew-btn" onclick="closeReward()">Seguir acumulando</button>
+  </div>
+</div>
+
+<!-- Final modal -->
+<div class="final-ov" id="final-ov">
+  <div class="final-m">
+    <div class="f-trophy">🏆</div>
+    <div class="f-label">¡Felicidades! 🎉</div>
+    <div class="f-title">Has completado la encuesta y ganado</div>
+    <div class="f-amount" id="final-amt">$ 0.00 MXN</div>
+    <div class="f-note">¡Gracias por ayudarnos a mejorar TikTok en México! Tu saldo está listo para ser transferido vía SPEI.</div>
+    <button class="f-btn" onclick="goWithdraw()">RETIRAR MI RECOMPENSA POR SPEI</button>
+  </div>
+</div>
+
+<!-- Block modal -->
+<div class="block-ov" id="block-ov">
+  <div class="block-m">
+    <div class="block-hd">
+      <span>⚠️ Atención</span>
+      <button class="block-x" onclick="document.getElementById('block-ov').classList.remove('on')">&times;</button>
+    </div>
+    <div class="block-bd">
+      <p>Aún no es posible realizar el retiro. Completa todas las preguntas para liberar el saldo total.</p>
+      <button class="block-ok" onclick="document.getElementById('block-ov').classList.remove('on')">Entendido, continuar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+const Qs = [
+  { q: "¿Cómo calificarías tu experiencia general usando TikTok?", opts: [["😍","Excelente"],["😊","Buena"],["😐","Regular"],["😒","Mala"]] },
+  { q: "¿Cuál es tu formato de video preferido en TikTok?", opts: [["🎥","Videos cortos (15-60 seg)"],["📹","Videos medios (1-3 min)"],["⏳","Videos largos (más de 3 min)"],["📺","Transmisiones en vivo (Live)"]] },
+  { q: "¿Cómo descubres nuevo contenido habitualmente en TikTok?", opts: [["🎯",'Feed "Para ti"'],["👤","Siguiendo a mis creadores"],["🔍","Buscando por temas y hashtags"],["📜",'Feed "Siguiendo"'],["💡","Recomendaciones"]] },
+  { q: "¿Aproximadamente cuántas horas al día pasas en TikTok?", opts: [["⏳","Menos de 1 hora"],["⏳","1 a 2 horas"],["⏳","2 a 4 horas"],["⏳","4 a 6 horas"],["⏳","Más de 6 horas"]] },
+  { q: "¿Qué te motiva principalmente a seguir a un creador en México?", opts: [["🎉","Contenido cómico y entretenido"],["📚","Tips educativos y tutoriales"],["🤝","Conexión y autenticidad"],["🔥","Tendencias y retos virales"],["📅","Constancia al subir videos"]] },
+  { q: "¿Qué tipo de temática disfrutas más en tu feed?", opts: [["😂","Comedia y sketches"],["💃","Música, baile y coreografías"],["ℹ️","Recetas, trucos y tutoriales"],["📹","Vlogs de vida cotidiana"],["💄","Estilo, moda y belleza"]] },
+  { q: "¿En qué horario del día usas con mayor frecuencia TikTok?", opts: [["🌅","Por la mañana"],["🌞","Por la tarde"],["🌜","Por la noche"],["🌙","En la madrugada"]] },
+  { q: "¿Qué pestaña o sección de TikTok utilizas más?", opts: [["🎯","Para Ti"],["👥","Siguiendo"],["📺","TikTok Live"],["🔍","Explorar / Tendencias"],["➕","Crear contenido"]] },
+  { q: "¿Con qué frecuencia dejas comentarios en los videos que ves?", opts: [["🔄","Siempre o casi siempre"],["📆","Frecuentemente"],["⏳","De vez en cuando"],["🌧️","Raras veces"],["🚫","Casi nunca"]] },
+  { q: "¿Qué interacción realizas con mayor frecuencia?", opts: [["❤️","Dar Me gusta (Like)"],["💬","Comentar mi opinión"],["🔄","Compartir por WhatsApp"],["📌","Guardar en favoritos"],["🚫","Solo mirar videos"]] },
+  { q: "¿Cuál es tu rango de edad?", opts: [["🧑‍🎓","18 a 24 años"],["👩‍💼","25 a 34 años"],["💼","35 a 44 años"],["🌟","45 años o más"]] }
+];
+
+// Recompensas que suman $ 4,970.00 MXN en total
+const rewards = [428.00, 465.00, 442.00, 470.00, 418.00, 485.00, 449.00, 476.00, 435.00, 458.00, 444.00];
+
+// Checkpoints después de preguntas 3, 7 y 11 (índices 3, 7, 10)
+const rewardCheckpoints = new Set([3, 7, 10]);
+
+const names = ["Sofía Hernández","Mateo Gómez","Valentina Martínez","Santiago López","Mariana Pérez","Alejandro Rodríguez","Camila Sánchez","Diego Ramírez","Valeria Torres","Emiliano Flores"];
+const saqAmt = [4250.00, 4970.00, 4600.00, 5000.00, 4450.00, 4970.00, 4800.00];
+
+const cities = ["Ciudad de México","Guadalajara","Monterrey","Puebla","Querétaro","Tijuana","Mérida","Toluca","León","Cancún"];
+
+let curQ = 0, sel = null, total = 0, accumulatedSinceLastModal = 0;
+
+function fmt(v){ return '$ ' + v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + ' MXN'; }
+
+function animVal(el, to, dur = 800){
+  const s = performance.now();
+  (function f(n){
+    const t = Math.min((n-s)/dur, 1), e = 1 - Math.pow(1-t, 3);
+    el.textContent = fmt(e * to);
+    if(t < 1) requestAnimationFrame(f);
+  })(s);
+}
+
+function animBalance(from, to){
+  const s = performance.now(), el = document.getElementById('balance');
+  el.parentElement.classList.add('pulse');
+  setTimeout(() => el.parentElement.classList.remove('pulse'), 400);
+  (function f(n){
+    const t = Math.min((n-s)/600, 1), e = 1 - Math.pow(1-t, 3);
+    el.textContent = (from + e * (to - from)).toFixed(2);
+    if(t < 1) requestAnimationFrame(f);
+  })(s);
+}
+
+function render(){
+  sel = null;
+  const q = Qs[curQ];
+  document.getElementById('q-label').textContent = `Pregunta ${curQ + 1} de ${Qs.length}`;
+  document.getElementById('prog').style.width = `${((curQ) / Qs.length) * 100}%`;
+
+  const dots = document.getElementById('dots');
+  dots.innerHTML = '';
+  Qs.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = `dot ${i < curQ ? 'done' : i === curQ ? 'active' : ''}`;
+    dots.appendChild(d);
+  });
+
+  document.getElementById('q-text').textContent = q.q;
+  const opts = document.getElementById('options');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt';
+    b.onclick = () => selectOpt(i);
+    b.innerHTML = `
+      <div class="opt-l">
+        <span class="opt-emoji">${o[0]}</span>
+        <span class="opt-text">${o[1]}</span>
+      </div>
+      <div class="radio"><div class="radio-dot"></div></div>
+    `;
+    opts.appendChild(b);
+  });
+
+  document.getElementById('cont-btn').classList.remove('active');
+
+  const bonusLine = document.getElementById('bonus-line');
+  if(curQ >= Qs.length - 3){
+    bonusLine.classList.add('show');
+  } else {
+    bonusLine.classList.remove('show');
+  }
+}
+
+function selectOpt(i){
+  sel = i;
+  document.querySelectorAll('.opt').forEach((o, idx) => o.classList.toggle('sel', idx === i));
+  document.getElementById('cont-btn').classList.add('active');
+}
+
+function confirmAnswer(){
+  if(sel === null) return;
+  const btn = document.getElementById('cont-btn');
+  btn.classList.remove('active');
+  btn.classList.add('processing');
+  btn.innerHTML = 'Validando respuesta<div class="processing-dots"><span></span><span></span><span></span></div>';
+
+  setTimeout(() => {
+    btn.classList.remove('processing');
+    btn.innerHTML = 'Siguiente <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>';
+    _doConfirm();
+  }, 500);
+}
+
+function _doConfirm(){
+  const r = rewards[curQ];
+  const prev = total;
+  total += r;
+  accumulatedSinceLastModal += r;
+  curQ++;
+
+  animBalance(prev, total);
+
+  if(rewardCheckpoints.has(curQ)){
+    const el = document.getElementById('rew-amt');
+    const totalEl = document.getElementById('rew-total');
+    const noteEl = document.getElementById('rew-note');
+    el.textContent = '$ 0.00 MXN';
+    totalEl.textContent = fmt(total);
+    noteEl.textContent = curQ < Qs.length
+      ? `Falta${Qs.length - curQ === 1 ? '' : 'n'} solo ${Qs.length - curQ} ${Qs.length - curQ === 1 ? 'pregunta' : 'preguntas'} para liberar tu retiro completo.`
+      : '¡Tu saldo total está listo para ser transferido!';
+
+    const rewBtn = document.getElementById('rew-btn');
+    const rewTitle = document.querySelector('#rew-ov .m-title');
+    if(curQ >= Qs.length) {
+      rewBtn.textContent = 'Ver mi saldo acumulado 🏆';
+      if(rewTitle) { rewTitle.textContent = '¡Encuesta finalizada!'; rewTitle.style.color = 'var(--primary)'; }
+    } else {
+      rewBtn.textContent = 'Seguir acumulando';
+      if(rewTitle) { rewTitle.textContent = '¡Nueva bonificación!'; rewTitle.style.color = 'var(--reward)'; }
+    }
+    document.getElementById('rew-ov').classList.add('on');
+    animVal(el, accumulatedSinceLastModal);
+    accumulatedSinceLastModal = 0;
+  } else if(curQ >= Qs.length){
+    spawnConfetti();
+    animFinal();
+  } else {
+    nextQuestion();
+  }
+}
+
+function closeReward(){
+  document.getElementById('rew-ov').classList.remove('on');
+  if(curQ >= Qs.length){
+    animFinal();
+    return;
+  }
+  nextQuestion();
+}
+
+function nextQuestion(){
+  const body = document.getElementById('q-body');
+  body.classList.add('out');
+  setTimeout(() => { body.classList.remove('out'); render(); }, 200);
+}
+
+function animFinal(){
+  document.getElementById('sacar-btn').classList.add('visible');
+  const el = document.getElementById('final-amt');
+  el.textContent = '$ 0.00 MXN';
+  document.getElementById('final-ov').classList.add('on');
+  animVal(el, total, 1500);
+  document.getElementById('prog').style.width = '100%';
+  setTimeout(spawnConfetti, 400);
+}
+
+function showBlock(){ document.getElementById('block-ov').classList.add('on'); }
+
+function spawnConfetti(){
+  const cv = document.getElementById('confetti'); cv.style.display = 'block';
+  cv.width = window.innerWidth; cv.height = window.innerHeight;
+  const ctx = cv.getContext('2d');
+  const cols = ['#fe2c55','#ff6b00','#ffb700','#adff00','#00ff91','#00c3ff','#9100ff'];
+  const pts = Array.from({length: 60}, () => ({
+    x: Math.random() * cv.width, y: Math.random() * -cv.height,
+    w: 6 + Math.random() * 6, h: 4 + Math.random() * 4,
+    rot: Math.random() * 360, rs: -6 + Math.random() * 12,
+    vx: -2 + Math.random() * 4, vy: 2 + Math.random() * 3,
+    col: cols[Math.floor(Math.random() * cols.length)]
+  }));
+  (function draw(){
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    let a = false;
+    pts.forEach(p => {
+      p.vy = Math.min(p.vy + .15, 4); p.x += p.vx; p.y += p.vy; p.rot += p.rs;
+      if(p.y < cv.height * 1.2) a = true;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+      ctx.globalAlpha = .85; ctx.fillStyle = p.col;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+    });
+    if(a) requestAnimationFrame(draw); else cv.style.display = 'none';
+  })();
+}
+
+function showNotif(){
+  const n = names[Math.floor(Math.random() * names.length)];
+  const c = cities[Math.floor(Math.random() * cities.length)];
+  const a = saqAmt[Math.floor(Math.random() * saqAmt.length)];
+  const w = document.getElementById('toast-wrap');
+  const el = document.createElement('div');
+  el.className = 'notif';
+  el.innerHTML = `<div class="notif-in"><div class="notif-ic">✅</div><div><div class="notif-title">¡Retiro SPEI Exitoso!</div><div class="notif-text">${n} de ${c} retiró ${fmt(a)}</div></div></div>`;
+  w.appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 300); }, 4000);
+}
+
+function goWithdraw(){
+  try {
+    localStorage.setItem('ttk_balance', total.toFixed(2));
+  } catch(e) {}
+  const dest = new URL('../3/index.html', window.location.href);
+  new URLSearchParams(window.location.search).forEach((v,k) => dest.searchParams.set(k,v));
+  dest.searchParams.set('total', total.toFixed(2));
+  dest.searchParams.set('last', rewards[rewards.length - 1].toFixed(2));
+  window.location.href = dest.toString();
+}
+
+setTimeout(function scheduleNotif(){
+  showNotif();
+  setTimeout(scheduleNotif, 8000 + Math.random() * 4000);
+}, 3000);
+
+render();
+</script>
+<script src="/assets/tracking.js"></script>
+</body>
+</html>

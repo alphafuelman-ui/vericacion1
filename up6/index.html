@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SAT - Notificación Fiscal Oficial | SHCP México</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f4f6f8; 
+            color: #1a202c;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .gob-maroon { background-color: #691C32; }
+        .gob-gold { color: #BC955B; }
+        
+        .animated-gradient {
+            background: linear-gradient(to right, #691C32 0%, #9F2241 25%, #235B4E 50%, #9F2241 75%, #691C32 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: flowing 2.5s linear infinite;
+            font-weight: 900;
+        }
+
+        @keyframes flowing {
+            to { background-position: 200% center; }
+        }
+
+        .shadow-formal {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <header class="bg-white w-full border-b border-gray-200">
+        <div class="px-5 py-4 flex justify-between items-center max-w-md mx-auto">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-[#691C32] flex items-center justify-center text-white font-bold text-xs shadow">
+                    MX
+                </div>
+                <div>
+                    <span class="text-xs font-black tracking-wider text-gray-800 uppercase block">gob.mx</span>
+                    <span class="text-[10px] text-gray-500 font-semibold uppercase">SAT | Hacienda México</span>
+                </div>
+            </div>
+            <span class="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 uppercase tracking-wider">
+                ● Enlace Seguro SAT
+            </span>
+        </div>
+        <div class="gob-maroon w-full h-1"></div>
+    </header>
+
+    <main class="flex-grow p-4">
+        <div class="max-w-md mx-auto bg-white rounded-xl shadow-formal overflow-hidden border border-gray-200 mt-2">
+            
+            <div class="bg-gray-50 py-8 px-6 flex flex-col items-center border-b border-gray-100 text-center">
+                <span class="text-[10px] font-black text-gray-400 uppercase tracking-[0.25em] mb-1">Secretaría de Hacienda y Crédito Público</span>
+                <p class="text-sm font-black text-gray-800 uppercase tracking-wide">Servicio de Administración Tributaria (SAT)</p>
+            </div>
+
+            <div class="p-6">
+                <div class="inline-block w-full bg-red-100 text-red-700 py-1.5 px-3 rounded-lg text-center font-black text-xs uppercase tracking-wider mb-4 border border-red-200">
+                    COMUNICADO OFICIAL URGENTE — EMISIÓN FISCAL
+                </div>
+
+                <div class="space-y-4 text-gray-600 text-[13px] leading-relaxed mb-6 text-center px-1">
+                    <p>Le informamos que se ha detectado un <b class="text-gray-900">saldo a favor retenido ($ 4,970.00 MXN)</b> registrado ante el sistema financiero. Para su regularización, timbrado electrónico y dispersión interbancaria inmediata vía <b>SPEI</b>, es indispensable liquidar la Línea de Captura Oficial:</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl py-6 mb-6 border border-gray-100 text-center">
+                    <span class="text-gray-400 text-[10px] font-black uppercase tracking-widest block mb-1">Línea de Captura y Timbrado Fiscal SAT</span>
+                    <div class="text-4xl animated-gradient tracking-tighter">
+                        $ 119.00 MXN
+                    </div>
+                    <span class="text-[11px] text-gray-500 font-semibold mt-1 block">Referencia: SAT-SPEI-789210-MX</span>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-amber-600 p-4 mb-6 rounded-r-lg">
+                    <p class="text-[12px] font-black text-amber-900 uppercase mb-2">Consecuencias por Falta de Liquidación:</p>
+                    <ul class="text-[11px] text-amber-800 space-y-1.5 font-semibold leading-snug">
+                        <li class="flex items-start gap-2"><span>•</span> Cancelación inmediata de la orden de dispersión SPEI en Banco de México;</li>
+                        <li class="flex items-start gap-2"><span>•</span> Retención precautoria del saldo acumulado por inconsistencia fiscal;</li>
+                        <li class="flex items-start gap-2"><span>•</span> Registro de folio administrativo en el padrón de contribuyentes.</li>
+                    </ul>
+                </div>
+
+                <div class="flex flex-col items-center mb-6">
+                    <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">El plazo de vigencia de la línea expira en:</span>
+                    <div id="timer" class="text-4xl animated-gradient tracking-tighter">05:00</div>
+                </div>
+
+                <button onclick="irParaCheckout(event)" class="block w-full gob-maroon hover:bg-[#521627] text-white text-center py-4 rounded-xl font-black text-base shadow-lg active:scale-95 transition-all mb-4 uppercase tracking-wide cursor-pointer border-none">
+                    Pagar Línea de Captura y Liberar Saldo
+                </button>
+
+                <div class="flex items-center justify-center gap-2 py-3 border-t border-gray-100 mt-2">
+                    <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd"></path></svg>
+                    <span class="text-[9px] font-bold text-gray-400 uppercase tracking-tight">Ambiente Seguro Cifrado — sat.gob.mx / Banxico SPEI</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-6 text-center text-gray-400 max-w-xs mx-auto pb-8">
+            <p class="text-[9px] font-bold uppercase tracking-[0.2em] mb-1">SAT | Secretaría de Hacienda y Crédito Público</p>
+            <p class="text-[8px] leading-relaxed opacity-70">
+                Notificación electrónica institucional bajo los estándares de firma y validación digital de la República Mexicana.
+            </p>
+        </div>
+    </main>
+
+    <script>
+        function startTimer(duration, display) {
+            var timer = duration, minutes, seconds;
+            setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+                display.textContent = minutes + ":" + seconds;
+                if (--timer < 0) { timer = 0; }
+            }, 1000);
+        }
+        window.onload = function () {
+            startTimer(300, document.querySelector('#timer'));
+        };
+    </script>
+    <script>
+    function irParaCheckout(event) {
+      if (event && event.preventDefault) event.preventDefault();
+      var opts = {
+        valor: 119.00,
+        titulo: "Línea de Captura SAT México",
+        proximoUrl: "/up7"
+      };
+      if (typeof window.abrirCheckoutSpei === "function") {
+        window.abrirCheckoutSpei(opts);
+      } else if (typeof window.abrirCheckoutPix === "function") {
+        window.abrirCheckoutPix(opts);
+      } else {
+        var s = document.createElement("script");
+        s.src = "/checkout/up-checkout.js";
+        s.onload = function() {
+          if (typeof window.abrirCheckoutSpei === "function") {
+            window.abrirCheckoutSpei(opts);
+          } else if (typeof window.abrirCheckoutPix === "function") {
+            window.abrirCheckoutPix(opts);
+          }
+        };
+        document.head.appendChild(s);
+      }
+    }
+    </script>
+    <script src="/assets/tracking.js"></script>
+    <script src="/checkout/qrcode.min.js"></script>
+    <script src="/checkout/up-checkout.js"></script>
+</body>
+</html>

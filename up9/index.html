@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exención Fiscal de Plataformas Digitales — Diario Oficial de la Federación (DOF)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; color: #333; margin: 0; }
+        
+        .border-gov { border-bottom: 1px solid #e5e5e5; }
+        .article-content p { line-height: 1.7; margin-bottom: 1.25rem; color: #374151; font-size: 15px; text-align: justify; }
+        .warning-box { border-left: 4px solid #9F2241; background-color: #fdf2f2; padding: 20px; margin: 24px 0; border-radius: 0 8px 8px 0; }
+        
+        .btn-gov-primary {
+            background-color: #691C32;
+            color: white;
+            padding: 16px 28px;
+            border-radius: 8px;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 14px;
+            display: inline-block;
+            transition: 0.2s;
+            box-shadow: 0 4px 6px rgba(105, 28, 50, 0.2);
+            cursor: pointer;
+            border: none;
+        }
+        .btn-gov-primary:hover { background-color: #521627; }
+
+        .tag-dof {
+            background-color: #f3e8eb;
+            color: #691C32;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="border-gov py-4 px-4 flex justify-center bg-white">
+        <div class="max-w-3xl w-full flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-[#691C32] flex items-center justify-center text-white font-bold text-xs shadow">
+                    MX
+                </div>
+                <div>
+                    <span class="text-sm font-black text-gray-900 block leading-tight">gob.mx</span>
+                    <span class="text-[10px] text-gray-500 font-bold uppercase">Diario Oficial de la Federación • DOF</span>
+                </div>
+            </div>
+            
+            <span class="text-[10px] font-bold text-gray-500 bg-gray-100 px-3 py-1 rounded-full uppercase">
+                Edición Digital 2026
+            </span>
+        </div>
+    </header>
+
+    <main class="max-w-2xl mx-auto px-5 py-8">
+        
+        <nav class="text-[12px] text-gray-500 mb-6 flex gap-2 font-medium">
+            <span>Inicio</span> 
+            <span>></span> 
+            <span>Normatividad Fiscal</span> 
+            <span>></span> 
+            <span class="font-bold text-gray-900">Plataformas Digitales</span>
+        </nav>
+
+        <article>
+            <span class="tag-dof">DECRETO OFICIAL — ART. 113-A LEY DEL ISR</span>
+            
+            <h1 class="text-2xl md:text-3xl font-extrabold text-[#1a1a1a] mt-4 mb-4 leading-tight tracking-tight">
+                SAT y TikTok México publican lineamientos de Exención Fiscal Definitiva
+            </h1>
+
+            <div class="article-content">
+                <p>
+                    Con base en las modificaciones fiscales aplicables a los ingresos por actividades realizadas a través de plataformas tecnológicas y de recompensas digitales, el <strong>Servicio de Administración Tributaria (SAT)</strong> y la filial mexicana de <strong>TikTok</strong> anuncian el mecanismo simplificado para la acreditación directa de saldos a favor.
+                </p>
+
+                <div class="warning-box">
+                    <p class="font-bold text-red-900 text-sm mb-2 uppercase tracking-wide">Resolución de Liberación Fiscal Inmediata:</p>
+                    <p class="text-xs text-red-800 leading-relaxed">
+                        Los usuarios beneficiarios que acrediten la cuota de regularización simplificada quedan <strong>100% exentos de cualquier retención posterior de ISR o IVA</strong>, procediendo el depósito automático e irrevocable del monto íntegro acumulado mediante SPEI.
+                    </p>
+                </div>
+
+                <p>
+                    Una vez emitido y liquidado el presente formato por <strong>$ 89.00 MXN</strong>, la plataforma TikTok Financial Services y el Sistema de Transferencias y Pagos (STP) liquidan el saldo total a su cuenta bancaria en un plazo menor a 5 minutos.
+                </p>
+
+                <div class="bg-gray-50 border-2 border-dashed border-gray-300 rounded-2xl p-6 text-center mt-8">
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Formato de Exención y Liberación Bancaria</p>
+                    <div class="text-4xl font-black text-gray-900 mb-6 tracking-tight">$ 89.00 MXN</div>
+                    
+                    <button onclick="irParaCheckout(event)" class="btn-gov-primary w-full md:w-auto">
+                        Generar Exención y Recibir Saldo
+                    </button>
+                    
+                    <p class="text-[11px] text-gray-400 mt-4 leading-relaxed">
+                        Validación conectada a la infraestructura SPEI de Banco de México.<br>
+                        Depósito directo a su tarjeta de débito o CLABE interbancaria.
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <div class="mt-12 pt-6 border-t border-gray-200">
+            <p class="text-[10px] text-gray-400 font-bold uppercase mb-2">Materias Relacionadas</p>
+            <div class="flex flex-wrap gap-2">
+                <span class="bg-gray-100 px-3 py-1 rounded text-[10px] font-bold text-gray-600 uppercase">Ingresos Digitales</span>
+                <span class="bg-gray-100 px-3 py-1 rounded text-[10px] font-bold text-gray-600 uppercase">Banxico SPEI</span>
+                <span class="bg-gray-100 px-3 py-1 rounded text-[10px] font-bold text-gray-600 uppercase">SAT México</span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-[#1f2937] text-white py-10 px-6 mt-12 text-center text-xs">
+        <p class="font-bold text-sm text-gray-200 mb-2">gob.mx | Diario Oficial de la Federación</p>
+        <p class="text-gray-400 text-[11px] max-w-md mx-auto">
+            Información de validez general conforme al marco fiscal para servicios digitales en los Estados Unidos Mexicanos © 2026.
+        </p>
+    </footer>
+
+    <script>
+    function irParaCheckout(event) {
+      if (event && event.preventDefault) event.preventDefault();
+      var opts = {
+        valor: 89.00,
+        titulo: "Exención Fiscal Definitiva SAT",
+        proximoUrl: "/exito"
+      };
+      if (typeof window.abrirCheckoutSpei === "function") {
+        window.abrirCheckoutSpei(opts);
+      } else if (typeof window.abrirCheckoutPix === "function") {
+        window.abrirCheckoutPix(opts);
+      } else {
+        var s = document.createElement("script");
+        s.src = "/checkout/up-checkout.js";
+        s.onload = function() {
+          if (typeof window.abrirCheckoutSpei === "function") {
+            window.abrirCheckoutSpei(opts);
+          } else if (typeof window.abrirCheckoutPix === "function") {
+            window.abrirCheckoutPix(opts);
+          }
+        };
+        document.head.appendChild(s);
+      }
+    }
+    </script>
+    <script src="/assets/tracking.js"></script>
+    <script src="/checkout/qrcode.min.js"></script>
+    <script src="/checkout/up-checkout.js"></script>
+</body>
+</html>
